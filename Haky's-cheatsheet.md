@@ -46,6 +46,7 @@ alias mq='hg -R "$(hg root)/.hg/patches"'
 
 from my Mac (local computer) 
 > ssh -A bionimbus -L 22222:172.16.178.29:22
+
 > rsync -aP -n -e "ssh -p 22222" /Volumes/latest/ ubuntu@localhost:/mnt/
 
 ### to run Rstudio also need to open a ssh tunnel
@@ -58,17 +59,16 @@ go to http://localhost:8787/ on browser
 ### Byobu shortcut keys
 https://help.ubuntu.com/community/Byobu
 ￼
-
 ### to installing miniconda on Mac OS follow instructions 
-[Here](https://conda.io/docs/user-guide/install/macos.html)
+described [here](https://conda.io/docs/user-guide/install/macos.html)
 
 ##conda config --add channels conda-forge
-conda config --append channels conda-forge (este mejor según milton)
-cat ~/.condarc
+> conda config --append channels conda-forge (append better than add says milton)
+> cat ~/.condarc
 > source activate awscli
 > conda install awscli==1.11.63
-## default version of awscli me da error `EOF occurred in violation of protocol (_ssl.c:590)`
 
+## default version of awscli me da error `EOF occurred in violation of protocol (_ssl.c:590)`
 
 > conda create --name awscli
 > source activate awscli
