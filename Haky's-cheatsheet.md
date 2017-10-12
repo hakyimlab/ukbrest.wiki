@@ -25,7 +25,7 @@ Or other user if it was created. ubuntu is the default user with sudo privilege
 ### to list volumes
  df -h 
 
-## add following to .bashrc(?)
+### add following to .bashrc(?)
 
 ```
 # Bionimbus proxy
@@ -40,9 +40,6 @@ alias awss3="aws s3  --profile bionimbus --endpoint-url https://bionimbus-objsto
 
 alias mq='hg -R "$(hg root)/.hg/patches"'
 
-# added by Miniconda3 4.3.11 installer
-alias miniconda='export PATH="/usr/local/miniconda/3/bin:$PATH"'
-#export PATH="/usr/local/miniconda/3/bin:$PATH"
 ```
 
 open a ssh tunnel to VM for rsync
