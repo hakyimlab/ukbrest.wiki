@@ -23,7 +23,7 @@ Or other user if it was created. ubuntu is the default user with sudo privilege
 > ssh -A -Y haky@ipaddres
 
 ### to list volumes
- df -h 
+ > df -h 
 
 ### add following to .bashrc(?)
 
@@ -51,6 +51,7 @@ from my Mac (local computer)
 ### to run Rstudio also need to open a ssh tunnel
 
 > ssh -A bionimbus -L 8787:172.16.178.29:8787
+
 go to http://localhost:8787/ on browser
 
 
