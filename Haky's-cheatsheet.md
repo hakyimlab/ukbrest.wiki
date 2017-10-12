@@ -1,4 +1,4 @@
-this will eventually be organized
+this document is slowly being organized
 
 ### How to log in to the VM
 
@@ -27,7 +27,8 @@ Or other user if it was created. ubuntu is the default user with sudo privilege
 
 ## add following to .bashrc(?)
 
-```# Bionimbus proxy
+```
+# Bionimbus proxy
 export no_proxy="bionimbus-objstore.opensciencedatacloud.org"
 function with_proxy() {
 \
