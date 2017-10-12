@@ -14,20 +14,20 @@ To make login easier add the following to ~/.ssh/config
 ```
 Again haeky2 should be your era commons and .ssh/hki_imac should be the path and name of your private key
 
-### to see list of currently runnin virtual machines (VM)
+### to see list of currently running virtual machines (VM)
 > nova list 
 
 ### to log into the VM using the IP address after the @
-
 > ssh -A -Y ubuntu@ipaddress
+Or other user if it was created. ubuntu is the default user with sudo privilege
 > ssh -A -Y haky@ipaddres
 
+### to list volumes
+ df -h 
 
- df -h #to list volumes
+## add following to .bashrc(?)
 
-add following to .bashrc(?)
-
-# Bionimbus proxy
+```# Bionimbus proxy
 export no_proxy="bionimbus-objstore.opensciencedatacloud.org"
 function with_proxy() {
 \
@@ -42,7 +42,7 @@ alias mq='hg -R "$(hg root)/.hg/patches"'
 # added by Miniconda3 4.3.11 installer
 alias miniconda='export PATH="/usr/local/miniconda/3/bin:$PATH"'
 #export PATH="/usr/local/miniconda/3/bin:$PATH"
-
+```
 
 open a ssh tunnel to VM for rsync
 
