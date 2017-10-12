@@ -1,12 +1,18 @@
 this will eventually be organized
 
-ssh -A -Y haeky2@bionimbus-pdc.opensciencedatacloud.org
+### How to log in to the VM
 
-Add this to ~/.ssh/config 
-Host bionimbus
+First log into bionimbus head node with your era commons id, in my case that is haeky2.
+> ssh -A -Y haeky2@bionimbus-pdc.opensciencedatacloud.org
+
+To make login easier add the following to ~/.ssh/config 
+
+```Host bionimbus
  HostName bionimbus-pdc.opensciencedatacloud.org
  IdentityFile ~/.ssh/hki_imac
  User haeky2
+```
+Again haeky2 should be your era commons and .ssh/hki_imac should be the path and name of your private key
 
 > nova list ## to see list of VMs
 
