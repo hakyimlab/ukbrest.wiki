@@ -14,10 +14,13 @@ To make login easier add the following to ~/.ssh/config
 ```
 Again haeky2 should be your era commons and .ssh/hki_imac should be the path and name of your private key
 
-> nova list ## to see list of VMs
+### to see list of currently runnin virtual machines (VM)
+> nova list 
 
-ssh -A -Y ubuntu@ipxxx
-ssh -A -Y haky@ipxxx
+### to log into the VM using the IP address after the @
+
+> ssh -A -Y ubuntu@ipaddress
+> ssh -A -Y haky@ipaddres
 
 
  df -h #to list volumes
@@ -130,4 +133,3 @@ SSH tunnel to run ukbrest
 - (note that to specify a regular expression you have to use `ecolumns`, and for common data field selection you use `columns`)
 
     - `curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --data-urlencode "columns=c21003_0_0 as age" --data-urlencode "ecolumns=c3786__\d+_\d+" > data.csv`
-
