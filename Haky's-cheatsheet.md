@@ -1,6 +1,6 @@
 this document is slowly being organized
 
-### How to log in to the VM
+### to log in to the VM
 
 First log into bionimbus head node with your era commons id, in my case that is haeky2.
 > ssh -A -Y haeky2@bionimbus-pdc.opensciencedatacloud.org
@@ -42,32 +42,24 @@ alias mq='hg -R "$(hg root)/.hg/patches"'
 
 ```
 
-open a ssh tunnel to VM for rsync
+### to rsync to VM, need to open an ssh tunnel to the VM
 
-from my Mac
+from my Mac (local computer) 
 > ssh -A bionimbus -L 22222:172.16.178.29:22
 > rsync -aP -n -e "ssh -p 22222" /Volumes/latest/ ubuntu@localhost:/mnt/
 
-open a ssh tunnel to VM for running Rstudio
+### to run Rstudio also need to open a ssh tunnel
 
 > ssh -A bionimbus -L 8787:172.16.178.29:8787
-
 go to http://localhost:8787/ on browser
 
 
-open a ssh tunnel to head node
-
-
-
-
-Byobu shortcut keys
+### Byobu shortcut keys
 https://help.ubuntu.com/community/Byobu
 ￼
 
-
-Installing miniconda on Mac OS
-https://conda.io/docs/user-guide/install/macos.html
-
+### to installing miniconda on Mac OS follow instructions 
+[Here](https://conda.io/docs/user-guide/install/macos.html)
 
 ##conda config --add channels conda-forge
 conda config --append channels conda-forge (este mejor según milton)
