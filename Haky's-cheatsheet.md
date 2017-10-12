@@ -64,23 +64,27 @@ described [here](https://conda.io/docs/user-guide/install/macos.html)
 
 ##conda config --add channels conda-forge
 > conda config --append channels conda-forge (append better than add says milton)
+
 > cat ~/.condarc
+
 > source activate awscli
+
 > conda install awscli==1.11.63
 
-## default version of awscli me da error `EOF occurred in violation of protocol (_ssl.c:590)`
+*default version of awscli throws error `EOF occurred in violation of protocol (_ssl.c:590)`*
 
 > conda create --name awscli
 > source activate awscli
 > conda install awscli==1.11.63
 
 
+### to download bionimbus data to local disk
 
-download bionimbus data to local disk
+> awss3 sync s3://uk-biobank.hakyimlab.org/data/v2/dosages/hrc_hapmap/ .
 
-awss3 sync s3://uk-biobank.hakyimlab.org/data/v2/dosages/hrc_hapmap/ .
+`awss3 defined above`
 
-awss3 ls s3://uk-biobank.hakyimlab.org/data/v2/dosages/hrc_hapmap/ 
+> awss3 ls s3://uk-biobank.hakyimlab.org/data/v2/dosages/hrc_hapmap/ 
 
 s3://uk-biobank.hakyimlab.org/experiments/iges2017_pathwayXcan/results/
 
