@@ -98,7 +98,9 @@ awss3 sync .  s3://uk-biobank.hakyimlab.org/data/v2/pheno/subsets/  --exclude '*
 activate awscli env
 
 > miniconda (esto agrega conda al path)
+
 > conda env list
+
 > source activate awscli
 
 
@@ -114,17 +116,17 @@ python ukb_csv_subset.py ukb7948.csv test.csv --eid-list-file list_ids --data-fi
 Add bionimbus access key to credentials
 
 Ssh to my office iMac
-ssh haky@128.135.165.241 HKI-iMac2016
+ssh haky@128.xxx HKI-iMac2016
 
 
 SSH tunnel to run ukbrest
 
-- first, you have to create the ssh tunnel: `ssh haeky2@bionimbus -L 5000:172.16.155.28:5000`
+```- first, you have to create the ssh tunnel: `ssh haeky2@bionimbus -L 5000:172.16.155.28:5000`
 - just leave the ssh session open
 - in another terminal, in your local machine, you can access ukbrest in host `localhost` and port `5000` like this: 
     - `curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --data-urlencode "columns=c21003_0_0 as age" --data-urlencode "ecolumns=c20002_0_\d+" > data.csv`
 - with that one you get the age data field, and all data fields that match the regular expression `c20002_0_\d+`
 - that is, all 29 array columns of data field 20002
 - (note that to specify a regular expression you have to use `ecolumns`, and for common data field selection you use `columns`)
-
+```
     - `curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --data-urlencode "columns=c21003_0_0 as age" --data-urlencode "ecolumns=c3786__\d+_\d+" > data.csv`
