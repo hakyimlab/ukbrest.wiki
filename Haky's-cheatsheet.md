@@ -89,7 +89,7 @@ described [here](https://conda.io/docs/user-guide/install/macos.html)
 s3://uk-biobank.hakyimlab.org/experiments/iges2017_pathwayXcan/results/
 
 
-Upload to s3 ukbiobank
+###Upload to s3 ukbiobank
 
 awss3 sync .  s3://uk-biobank.hakyimlab.org/data/v2/pheno/subsets/  --exclude '*' --include '*long.csv' --exclude 'old/*'
 
@@ -115,11 +115,11 @@ python ukb_csv_subset.py ukb7948.csv test.csv --eid-list-file list_ids --data-fi
 
 Add bionimbus access key to credentials
 
-Ssh to my office iMac
+### Ssh to my office iMac
 ssh haky@128.xxx HKI-iMac2016
 
 
-SSH tunnel to run ukbrest
+### SSH tunnel to run ukbrest
 
 ```- first, you have to create the ssh tunnel: `ssh haeky2@bionimbus -L 5000:172.16.155.28:5000`
 - just leave the ssh session open
