@@ -96,9 +96,11 @@ awss3 sync .  s3://uk-biobank.hakyimlab.org/data/v2/pheno/subsets/  --exclude '*
 ### access imputed germline data in bionimbus
 
 need to add to ~/.aws/credentials
-```[cleversafe]
+```
+[cleversafe]
 aws_access_key_id = w4U8LQ43klEh6LyjbEzh        
-aws_secret_access_key = oR1TwVSQ3NywME8osEEqIg8ADhT1khlvX0FUkCT3```
+aws_secret_access_key = oR1TwVSQ3NywME8osEEqIg8ADhT1khlvX0FUkCT3
+```
 
 > aws s3 ls s3://GTEx --profile cleversafe --endpoint-url https://bionimbus-objstore-cs.opensciencedatacloud.org
 
