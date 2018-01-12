@@ -93,7 +93,7 @@ s3://uk-biobank.hakyimlab.org/experiments/iges2017_pathwayXcan/results/
 
 awss3 sync .  s3://uk-biobank.hakyimlab.org/data/v2/pheno/subsets/  --exclude '*' --include '*long.csv' --exclude 'old/*'
 
-### access imputed germline data in bionimbus
+### access GTEx data in bionimbus
 
 need to add to ~/.aws/credentials
 ```
