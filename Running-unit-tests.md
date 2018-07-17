@@ -1,7 +1,7 @@
 # Run PostgreSQL using Docker
 Once in the root directory of ukbREST, first of all, run your Docker and then this command:
 
-```bash
+```
 $ bash utils/scripts/run_postgresql.sh
 ```
 
