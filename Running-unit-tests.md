@@ -15,7 +15,7 @@ You need to install [bgenix](https://bitbucket.org/gavinband/bgen) if you want t
 # Run unit tests
 You need to have a Conda environment (assumed to be named `ukbrest` here).
 
-```bash
+```
 $ conda activate ukbrest
 $ python -m unittest discover .
 [...]
