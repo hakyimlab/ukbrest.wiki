@@ -31,6 +31,7 @@ $ python ukbrest/load_data.py \
 
 # Start ukbREST server
 
+Using Flask server (not recommended, see gunicorn below):
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 ```
@@ -39,6 +40,10 @@ You can also run gunicorn. In this case, you need to specify all parameters usin
 ```
 $ gunicorn ukbrest.wsgi:app
 ```
+
+TODO: example with http basic authentication: --users-file
+
+TODO: ssl support: it is assumed that you trust in yourself, so no certificate can be supplied, just adhoc
 
 # Query examples
 
