@@ -32,16 +32,19 @@ $ python ukbrest/load_data.py \
 # Start ukbREST server
 
 ```
+$ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
+```
+
+You can also run gunicorn. In this case, you need to specify all parameters using environmental variables.
+```
 $ gunicorn ukbrest.wsgi:app
 ```
 
-or
-
-```
-$ python 
-```
-
-
 # Query examples
+
 ## From command line
+```
+curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --data-urlencode "columns=c101_0_0 as variable_name"
+```
+
 ## From YAML query file
