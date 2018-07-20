@@ -1,3 +1,10 @@
+Table of Contents
+=================
+
+   * [Run PostgreSQL locally using Docker](#run-postgresql-locally-using-docker)
+   * [Install bgenix (optional)](#install-bgenix-optional)
+   * [Run unit tests](#run-unit-tests)
+
 Refer to the [installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions) before trying to run the unit tests.
 
 # Run PostgreSQL locally using Docker
