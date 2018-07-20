@@ -28,6 +28,8 @@ $ python ukbrest/load_data.py \
 2018-07-18 10:28:43,772 - ukbrest - INFO - Loading finished!
 ```
 
+# Load additional files
+TODO. Like Sample-QC and relatedness.
 
 # Start ukbREST server
 
