@@ -19,7 +19,7 @@ Once you complete all these steps, you and other authorized users are ready to s
 # Docker installation
 You need Docker both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
 
-You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL).
+You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL), what, again, is not recommended if you are not an expert.
 
 # PostgreSQL database
 We have tested ukbREST on PostgreSQL 9.6. It should run with newer versions too. The easiest way is to use the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) already available from its developers, so in this case you need [Docker installed](#docker-installation).
