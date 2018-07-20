@@ -8,9 +8,9 @@ Table of Contents
       * [Using the ukbREST Docker image](#using-the-ukbrest-docker-image)
       * [Using a native Python environment](#using-a-native-python-environment)
 
-The first step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment); this page describe the basic steps to get the dependencies installed for both approaches.
+Since ukbREST works with PostgreSQL, the first step is to [get it installed](#postgresql-database). There are several ways to do this, but the recommended one is to use Docker (explained below).
 
-The second step is to [run a PostgreSQL database](#postgresql-database), which is described at the end of this page.
+The second step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment).
 
 The third step is running ukbREST, connecting it to PostgreSQL, and load your UK Biobank (UKB) data into it. You can see how to do all this in [a separate wiki page](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data).
 
