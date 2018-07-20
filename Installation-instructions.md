@@ -40,7 +40,7 @@ You will see all the output in the terminal. You can run PostgreSQL in the backg
 
 # ukbREST Installation
 ## Using the ukbREST Docker image
-To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), open a new terminal and download our image:
+To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), you need to [install Docker](#docker-installation) first. Once that's done, open a new terminal and download our image:
 
 ```
 $ docker pull hakyimlab/ukbrest:stable
