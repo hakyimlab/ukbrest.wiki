@@ -7,7 +7,7 @@ Table of Contents
       * [Using a native Python environment](#using-a-native-python-environment)
    * [PostgreSQL database](#postgresql-database)
 
-The first step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-a-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment); this page describe the basic steps to get the dependencies installed for both approaches.
+The first step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment); this page describe the basic steps to get the dependencies installed for both approaches.
 
 The second step is to [run a PostgreSQL database](#postgresql-database), which is described at the end of this page.
 
