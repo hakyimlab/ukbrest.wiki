@@ -15,10 +15,39 @@ The third step is running ukbREST, connecting it to PostgreSQL, and load your UK
 
 Once you complete all these steps, you and other authorized users are ready to start making phenotype and genotype queries.
 
+# Docker installation
+You need Docker both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
+
+You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL).
+
+# PostgreSQL database
+We have tested ukbREST on PostgreSQL 9.6. It should run with newer versions too. The easiest way is to use the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) already available from its developers, so in this case you need [Docker installed](#docker-installation).
+
+Once Docker is installed and running, you first need to create a network. Open a terminal and run this:
+```
+$ docker network create ukb
+```
+
+Then download and run PostgreSQL with this command:
+```
+$ docker run --rm --name pg --net ukb -e POSTGRES_USER=test \
+  -e POSTGRES_PASSWORD=test -e POSTGRES_DB=ukb -p 5432:5432 \
+  postgres:9.6
+```
+
+You will see all the output in the terminal. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`.
+
 # ukbREST Installation
 ## Using the ukbREST Docker image
+To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), open a new terminal and download our image:
 
-[Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/)
+```
+$ docker pull hakyimlab/ukbrest:stable
+```
+
+Always use our `stable` image for production, unless you want to try out our latest image (not recommended).
+
+Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) to [play with sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries).
 
 ## Using a native Python environment
 It is really recommended to use the Docker image of ukbREST (described below) instead of a native Python environment. If you know what you are doing, for this case you will be using your local Python environment to run ukbREST and meet all external dependencies.
@@ -52,6 +81,3 @@ As you can see from the above messages, before running any ukbREST script, you n
 You also need to install a PostgreSQL client program (`psql`) and the [bgenix indexer](https://bitbucket.org/gavinband/bgen) for BGEN files. For these instructions for a Linux Debian-based system, take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) in this repository. Keep in mind that the `bgenix` command must be visible in your `PATH`.
 
 You should [run the unit tests](https://github.com/hakyimlab/ukbrest/wiki/Running-unit-tests) to make sure everything is working in your system.
-
-# PostgreSQL database
-We have tested ukbREST on PostgreSQL 9.6. It should run with newer versions too.
