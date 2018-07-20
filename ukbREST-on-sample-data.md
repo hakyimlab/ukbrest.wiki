@@ -68,11 +68,8 @@ and with gunicorn: UKBREST_HTTP_USERS_FILE_PATH variable
 
 ### SSL support
 Generate certificate and private key (it will ask a few questions):
-```
-openssl req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
-```
-this certificate will be valid for 365 days; check out documentation of openssl for more options.
 <pre>
+$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
 Generating a 4096 bit RSA private key
 .......................................................................++
 .....................................................................................++
@@ -93,6 +90,9 @@ Organizational Unit Name (eg, section) []:<b>ImLab - Section of Genetic Medicine
 Common Name (e.g. server FQDN or YOUR name) []:<b>127.0.0.1</b>
 Email Address []:
 </pre>
+
+this certificate will be valid for 365 days; check out documentation of openssl for more options.
+
 pay special attention to to `Common Name`, where I used the IP address of the host with the ukbREST server; clients will use this address to connect.
 
 then you can distribute the certificate file `cert.pem` to your team members.
