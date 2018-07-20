@@ -36,7 +36,7 @@ $ docker run --rm --name pg --net ukb -e POSTGRES_USER=test \
   postgres:9.6
 ```
 
-You will see all the output in the terminal. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`.
+You will see all the output in the terminal. You can stop the server with the usual `Ctrl-C`. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`.
 
 # ukbREST Installation
 ## Using the ukbREST Docker image
