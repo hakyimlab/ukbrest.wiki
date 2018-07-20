@@ -1,5 +1,9 @@
+These instructions are intended to walk you though the loading of sample data into the database and make some queries. Here we show how to do it using both approaches: either if you installed the ukbREST Docker image or if you are running the ukbREST code natively.
+
 # Run PostgreSQL using Docker
-Once you start Docker, run the PostgreSQL container using this script in the repository:
+If you followed the installation instructions, you already have Docker, the PostgreSQL docker image, and the ukbREST code or docker image as well.
+
+If you didn't run PostgreSQL, you can run a test instance using Docker with this command (from the root of the repository folder):
 
 ```
 $ bash utils/scripts/run_postgresql.sh
@@ -8,17 +12,13 @@ $ bash utils/scripts/run_postgresql.sh
 When you stop it (Ctrl-C) all data will be wiped out. This is fine since this is just a test.
 
 
-# Adjust PYTHONPATH
-Open a different terminal, and make sure you are in in the folder where you downloaded/unpacked ukbREST, and run:
+# Load sample CSV data into PostgreSQL
+Here we use sample data in `tests/data/pheno2sql/example14/` to load it into our PostgreSQL database.
 
+## Using Python scripts
+First of all, we'll load the data using the Python scripts directly. Inside a terminal you should move to the repository folder and run:
 ```
 $ export PYTHONPATH=.
-```
-
-
-# Load sample CSV data into PostgreSQL
-In the same terminal run:
-```
 $ conda activate ukbrest
 $ python ukbrest/load_data.py \
   --pheno-dir tests/data/pheno2sql/example14/ \
@@ -28,8 +28,29 @@ $ python ukbrest/load_data.py \
 2018-07-18 10:28:43,772 - ukbrest - INFO - Loading finished!
 ```
 
+## Using ukbREST Docker image
+You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is:
+<pre>
+docker run --rm --net ukb \
+  -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/genotype \
+  -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/phenotype \
+  -e UKBREST_GENOTYPE_BGEN_SAMPLE_FILE="impv2.sample" \
+  -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+  hakyimlab/ukbrest:stable --load
+[...]
+2018-07-20 22:50:34,962 - ukbrest - INFO - Loading finished!
+</pre>
+
+Note that here we need to specify the full path of our directory. Using the Docker image seems more complicated, but you don't have to install any dependencies. We'll cover this in more detail later.
+
+## PostgreSQL data schema
+That's it, your data is now loaded into PostgreSQL. Below you have some more technical details about this, but it is not necessary to read it, and you can go to the next section in this page.
+
+This creates the necessary tables in your PostgreSQL instance. If you take a look at the folder `tests/data/pheno2sql/example14/`, you'll find two CSV files with their corresponding HTML metadata files (it has the data types, etc); this simulated data mimics the files you got from UK Biobank. The data itself is loaded in tables `ukb_pheno_0_00` and `ukb_pheno_1_00`. You'll also find a `impv2.sample` file, this is the sample file of your BGENs and the order of the sample IDs was loaded into table `bgen_samples`. In table `fields` you'll find all the metadata present in the HTML files: all data fields information is stored here: description of the field, where it is stored (table), field ID, data type, coding, instances and arrays.
+
 # Load additional files
-TODO. Like Sample-QC and relatedness.
+ukbREST allows you to load any extra data about samples. For example, you can load the Sample-QC or relatedness files, which in previous releases they were delivered separately (not in CSV files). We'll cover this later.
+
 
 # Start ukbREST server
 
