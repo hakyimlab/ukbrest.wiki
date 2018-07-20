@@ -51,7 +51,7 @@ Always use our `stable` image for production, unless you want to try out our lat
 Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) to [play with sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries).
 
 ## Using a native Python environment
-It is really recommended to use the Docker image of ukbREST (described below) instead of a native Python environment. If you know what you are doing, for this case you will be using your local Python environment to run ukbREST and meet all external dependencies.
+It is really recommended to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) instead of a native Python environment. If you know what you are doing, for this case you will be using your local Python environment to run ukbREST and meet all external dependencies.
 
 The first step consists in preparing a Python environment. We recommend [Miniconda](https://conda.io/miniconda.html)/[Anaconda](https://www.anaconda.com/download). Once this is installed, you can run these commands to get a new environment called `ukbrest` with all Python dependencies needed:
 ```
