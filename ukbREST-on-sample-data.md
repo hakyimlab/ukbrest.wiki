@@ -9,7 +9,7 @@ When you stop it (Ctrl-C) all data will be wiped out. This is fine since this is
 
 
 # Adjust PYTHONPATH
-Open a different terminal, and make sure you are in in the folder where you downloaded and unpacked ukbREST, and run:
+Open a different terminal, and make sure you are in in the folder where you downloaded/unpacked ukbREST, and run:
 
 ```
 $ export PYTHONPATH=.
