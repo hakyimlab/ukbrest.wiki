@@ -60,9 +60,9 @@ $ conda env create -n ukbrest -f environment.yml
 Solving environment: done
 
 Downloading and Extracting Packages
-pyyaml-3.12          |  161 KB | ############################################ | 100%
-nose-1.3.7           |  214 KB | ############################################ | 100%
-pandas-0.21.0        | 10.0 MB | ############################################ | 100%
+pyyaml-3.12          |  161 KB | ######################################### | 100%
+nose-1.3.7           |  214 KB | ######################################### | 100%
+pandas-0.21.0        | 10.0 MB | ######################################### | 100%
 [...]
 Preparing transaction: done
 Verifying transaction: done
