@@ -53,7 +53,8 @@ $ python ukbrest/load_data.py \
 Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` files) was loaded into the PostgreSQL database. We explain the schema of this database [below](#postgresql-data-schema).
 
 ## Using ukbREST Docker image
-You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is:
+You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is (you need to change the paths accordingly):
+
 <pre>
 $ docker run --rm --net ukb \
   -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/genotype \
