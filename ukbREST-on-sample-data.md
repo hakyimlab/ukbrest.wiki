@@ -92,30 +92,29 @@ ukbREST allows you to load any extra data about samples. For example, you can lo
 
 
 # Start ukbREST server
-Now all your data is inside the PostgreSQL database. You just need to start the server. You can do this in several ways, and depending on your use case, you can pick the most appropriate for you The easiest, as already mentioned, is to use the ukbREST Docker image.
+Now all your data is inside the PostgreSQL database. You just need to start the server. You can do this in several ways, and depending on your use case, you can pick the most appropriate for you. The easiest, as already mentioned, is to use the ukbREST Docker image. If you choose to run the server natively, you can run Flask for testing purposes or Gunicorn for production.
 
 ## Using the ukbREST Docker image 
 
 <pre>
 $ docker run --rm --net ukb -p 5000:5000 \
-  -v /Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/:/var/lib/genotype \
-  -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   hakyimlab/ukbrest:stable
-2018-07-23 16:06:38,690 - ukbrest - WARNING - No .bgen files were found in the genotype directory
-2018-07-23 16:06:38,691 - ukbrest - WARNING - No .bgi files were found in the genotype directory
-[2018-07-23 16:06:38 +0000] [1] [INFO] Starting gunicorn 19.7.1
-[2018-07-23 16:06:38 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
-[2018-07-23 16:06:38 +0000] [1] [INFO] Using worker: eventlet
-[2018-07-23 16:06:38 +0000] [10] [INFO] Booting worker with pid: 10
-[2018-07-23 16:06:38 +0000] [11] [INFO] Booting worker with pid: 11
-[2018-07-23 16:06:38 +0000] [12] [INFO] Booting worker with pid: 12
-[2018-07-23 16:06:38 +0000] [13] [INFO] Booting worker with pid: 13
+2018-07-23 16:15:13,902 - ukbrest - WARNING - The genotype directory does not exist. You have to mount it using the option "-v hostDir:/var/lib/genotype" of "docker run"
+[2018-07-23 16:15:14 +0000] [1] [INFO] Starting gunicorn 19.7.1
+[2018-07-23 16:15:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2018-07-23 16:15:14 +0000] [1] [INFO] Using worker: eventlet
+[2018-07-23 16:15:14 +0000] [10] [INFO] Booting worker with pid: 10
+[2018-07-23 16:15:14 +0000] [11] [INFO] Booting worker with pid: 11
+[2018-07-23 16:15:14 +0000] [12] [INFO] Booting worker with pid: 12
+[2018-07-23 16:15:14 +0000] [13] [INFO] Booting worker with pid: 13
+[...]
 </pre>
 
 * this is run using Gunicorn inside the Docker container
 * by default, 4 workers
 * as you can see, no .bgen files nor .bgi were found, because we didn't provide a genotype directory
+* some warning: we'll cover this in the real uk biobank data loading
 
 ## Using Flask
 ```
