@@ -8,6 +8,8 @@ Table of Contents
       * [Using the ukbREST Docker image](#using-the-ukbrest-docker-image)
       * [Using a native Python environment](#using-a-native-python-environment)
 
+ukbREST needs to be installed only in one computer or server. From the the clients connecting to it, you generally do not need to install anything (you just need standard tools like `curl`).
+
 Since ukbREST works with PostgreSQL, the first step is to [get it installed](#postgresql-database). There are several ways to do this, but the recommended one is to use Docker (explained below).
 
 The second step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment).
@@ -16,10 +18,12 @@ The third step is running ukbREST, connecting it to PostgreSQL, and load your UK
 
 Once you complete all these steps, you and other authorized users are ready to start making phenotype and genotype queries.
 
+
 # Docker installation
 You need Docker both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
 
 You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL), what, again, is not recommended if you are not an expert.
+
 
 # PostgreSQL database
 We have tested ukbREST on PostgreSQL 9.6. It should run with newer versions too. The easiest way is to use the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) already available from its developers, so in this case you need [Docker installed](#docker-installation).
@@ -38,6 +42,7 @@ $ docker run --rm --name pg --net ukb -e POSTGRES_USER=test \
 
 You will see all the output in the terminal. You can stop the server with the usual `Ctrl-C`. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`.
 
+
 # ukbREST Installation
 ## Using the ukbREST Docker image
 To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), you need to [install Docker](#docker-installation) first. Once that's done, open a new terminal and download our image:
@@ -49,6 +54,7 @@ $ docker pull hakyimlab/ukbrest:stable
 Always use our `stable` image for production, unless you want to try out our latest image (not recommended).
 
 Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) to [play with sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries).
+
 
 ## Using a native Python environment
 It is really recommended to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) instead of a native Python environment. If you know what you are doing, for this case you will be using your local Python environment to run ukbREST and and you need to meet all external dependencies.
