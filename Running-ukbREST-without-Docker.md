@@ -6,6 +6,7 @@ Table of Contents
    * [Using Gunicorn](#using-gunicorn)
       * [HTTP Basic authentication](#http-basic-authentication)
       * [SSL support](#ssl-support)
+   * [Queries using curl](#queries-using-curl)
 
 This page shows how to run ukbREST without Docker. It could be useful for advanced use cases.
 
