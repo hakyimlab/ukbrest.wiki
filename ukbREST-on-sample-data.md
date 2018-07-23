@@ -122,6 +122,8 @@ There could be cases where you cannot run Docker. In those, you need to run the 
 # Query examples
 
 ## Phenotype data
+You can use `curl` to send a simple query to the ukbREST server and get the data:
+
 ```
 $ curl -G \
   -HAccept:text/csv \
@@ -136,5 +138,7 @@ eid,variable_name
 1000050,0.4852
 1000061,0.1192
 ```
+
+In this case you asked for data field `101` (instance 0 and array 0) and CSV format. You also asked to rename that column in the CSV file by `variable_name`.
 
 ## Genotype data
