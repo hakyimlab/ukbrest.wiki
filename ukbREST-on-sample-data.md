@@ -30,6 +30,8 @@ $ python ukbrest/load_data.py \
 2018-07-18 10:28:43,772 - ukbrest - INFO - Loading finished!
 ```
 
+Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` files) was loaded into the PostgreSQL database.
+
 ## Using ukbREST Docker image
 You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is:
 <pre>
