@@ -112,3 +112,26 @@ $ gunicorn \
   --keyfile key.pem \
   ukbrest.wsgi:app
 ```
+
+# Queries using `curl`
+if you are querying the server and this is running with SSL, you can use ``--cacert``:
+<pre>
+curl -G\
+  <b>--cacert cert.pem</b> \
+  -HAccept:text/csv \
+  "https://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
+  --data-urlencode "columns=c101_0_0 as variable_name"
+</pre>
+
+if you are also using authentication:
+
+<pre>
+curl -G\
+  <b>-u user:password</b> \
+  --cacert cert.pem \
+  -HAccept:text/csv \
+  "https://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
+  --data-urlencode "columns=c101_0_0 as variable_name"
+</pre>
+
+or just skip certificate checking with `curl` argument `-k`. This would not be a big problem, since ukbREST is meant to run privately and you and other team members supposedly trust you.
