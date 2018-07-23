@@ -52,7 +52,7 @@ $ python ukbrest/load_data.py \
 
 Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` files) was loaded into the PostgreSQL database. We explain the schema of this database [below](#postgresql-data-schema).
 
-## Using ukbREST Docker image
+## Using the ukbREST Docker image
 You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is (you need to change the paths):
 
 <pre>
@@ -92,8 +92,11 @@ ukbREST allows you to load any extra data about samples. For example, you can lo
 
 
 # Start ukbREST server
+Now all your data is inside the PostgreSQL database. You just need to start the server. You can do this in several ways, and depending on your use case, you can pick the most appropriate for you The easiest, as already mentioned, is to use the ukbREST Docker image.
 
-## Start server with Flask (for testing)
+## Using the ukbREST Docker image 
+
+## Using Flask
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 ```
@@ -111,7 +114,7 @@ TODO: ssl support: --ssl-mode it is assumed that you trust in yourself, so no ce
  this is just for testing, for production it is better to use gunicorn
 
 
-## Start server with Gunicorn (for production)
+## Using Gunicorn (for production)
 You can also run gunicorn. In this case, you need to specify all parameters using environmental variables.
 
 ```
