@@ -124,6 +124,8 @@ $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 ### HTTP Basic authentication
 TODO: example with http basic authentication: --users-file
 
+IMPORTANT: basic authentication and SSL should be used together, since with HTTP Basic auth the user and password are sent unencrypted. This two parameters are separated now because in the future other authentication method could be added.
+
 ### SSL support
 TODO: ssl support: --ssl-mode it is assumed that you trust in yourself, so no certificate can be supplied, just adhoc; this --ssl-mode uses Flask SSL adhoc support;
 
