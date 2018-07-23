@@ -82,9 +82,10 @@ You can specify/change many environmental variables with `-e`. You can take a lo
 
 
 ## PostgreSQL data schema
-That's it, your data is now loaded into PostgreSQL. Below you have some more technical details about this, but it is not necessary to read it, and you can go to the next section in this page.
+That's it, your data is now loaded into PostgreSQL. Below you have some more technical details about this, but it is not necessary to read it (although very useful), and you can go to the next section in this page.
 
-This creates the necessary tables in your PostgreSQL instance. If you take a look at the folder `tests/data/pheno2sql/example14/`, you'll find two CSV files with their corresponding HTML metadata files (it has the data types, etc); this simulated data mimics the files you got from UK Biobank. The data itself is loaded in tables `ukb_pheno_0_00` and `ukb_pheno_1_00`. You'll also find a `impv2.sample` file, this is the sample file of your BGENs and the order of the sample IDs was loaded into table `bgen_samples`. In table `fields` you'll find all the metadata present in the HTML files: all data fields information is stored here: description of the field, where it is stored (table), field ID, data type, coding, instances and arrays.
+The previous steps created the necessary tables in your PostgreSQL instance. If you take a look at the folder `tests/data/pheno2sql/example14/`, you'll find two CSV files with their corresponding HTML metadata files (it has the data types, etc); this simulated data mimics the files you got from UK Biobank. The data itself is loaded in tables `ukb_pheno_0_00` and `ukb_pheno_1_00` (there could be many more according to the number of data fields of your application). You'll also find a `impv2.sample` file, this is the sample file of your BGENs and the order of the sample IDs was loaded into table `bgen_samples`. In table `fields` you'll find all the metadata present in the HTML files: all data fields information is stored here: description of the field, where it is stored (table), field ID, data type, coding, instances and arrays.
+
 
 # Load additional files
 ukbREST allows you to load any extra data about samples. For example, you can load the Sample-QC or relatedness files, which in previous releases they were delivered separately (not in CSV files). We'll cover this later.
