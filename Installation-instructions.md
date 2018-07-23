@@ -57,7 +57,7 @@ Once you got the image, you already have everything within it. Follow the rest o
 
 
 ## Using a native Python environment
-It is really recommended to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) instead of a native Python environment. If you know what you are doing, for this case you will be using your local Python environment to run ukbREST and and you need to meet all external dependencies.
+For ease of use, it is really recommended to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) instead of a native Python environment. If your use case doesn't allow you to do this, then you will need to use a local Python environment to run ukbREST and meet all external dependencies.
 
 The first step consists in preparing a Python environment. We recommend [Miniconda](https://conda.io/miniconda.html)/[Anaconda](https://www.anaconda.com/download). Once this is installed, you can run these commands to get a new environment called `ukbrest` with all Python dependencies needed:
 ```
