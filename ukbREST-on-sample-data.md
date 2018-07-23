@@ -116,31 +116,19 @@ This will run ukbREST using our Docker image. Behind the scenes it runs Gunicorn
 
 
 ## Using Flask
-If for some reason you don't want to use the ukbREST Docker image, then you can run the code directly in your Python environment. Assuming you already followed the [installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions), you can simply run:
+If for some reason you don't want to use the ukbREST Docker image, then you can run the code directly in your Python environment. Here we show how to run ukbREST using Flask directly, which is intended for testing purposes. If you want to run this in a production environment, then it could be better to use Gunicorn (see below).
+
+Assuming you already followed the [installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions), you can simply run:
 
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 ```
 
-You can run the `app.py` script only with the `--help` parameter to see the options you can specify.
-
-### HTTP Basic authentication
-TODO: example with http basic authentication: --users-file
-
-IMPORTANT: basic authentication and SSL should be used together, since with HTTP Basic auth the user and password are sent unencrypted. This two parameters are separated now because in the future other authentication method could be added.
-
-### SSL support
-TODO: ssl support: --ssl-mode it is assumed that you trust in yourself, so no certificate can be supplied, just adhoc; this --ssl-mode uses Flask SSL adhoc support;
-
-
-
-
-
- this is just for testing, for production it is better to use gunicorn
+You can run the `app.py` script only with the `--help` parameter to see the options you can specify. Other options here are `--users-file` (the path of a YAML file with a list of users, thus this enables HTTP Basic Auth), and `--ssl-mode` (which enables SSL with Flask in adhoc mode). We'll show examples of these below with Gunicorn, and later using the ukbREST Docker image when [loading real UK Biobank data](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data).
 
 
 ## Using Gunicorn (for production)
-You can also run gunicorn. In this case, you need to specify all parameters using environmental variables.
+[Gunicorn](http://gunicorn.org/) is a python WSGI HTTP Server ready for production purposes. In this case, you specify HTTP related parameters using Gunicorn arguments, and ukbREST options using environmental variables.
 
 ```
 $ export ... COMPLETE HERE
@@ -153,8 +141,11 @@ $ gunicorn \
   ukbrest.wsgi:app
 ```
 
+
 ### HTTP Basic authentication
 and with gunicorn: UKBREST_HTTP_USERS_FILE_PATH variable
+
+IMPORTANT: basic authentication and SSL should be used together, since with HTTP Basic auth the user and password are sent unencrypted. This two parameters are separated now because in the future other authentication method could be added.
 
 ### SSL support
 Generate certificate and private key (it will ask a few questions):
