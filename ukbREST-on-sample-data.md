@@ -140,17 +140,27 @@ gunicorn \
 
 ## From command line
 ```
-curl \
-  -G -HAccept:text/csv \
+curl -G\
+  -HAccept:text/csv \
   "http://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
   --data-urlencode "columns=c101_0_0 as variable_name"
 ```
 
 if you are querying the server and this is running with SSL, you can use ``--cacert``:
 <pre>
-curl \
-  -G \
+curl -G\
   <b>--cacert cert.pem</b> \
+  -HAccept:text/csv \
+  "https://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
+  --data-urlencode "columns=c101_0_0 as variable_name"
+</pre>
+
+if you are also using authentication:
+
+<pre>
+curl -G\
+  <b>-u user:password</b> \
+  --cacert cert.pem \
   -HAccept:text/csv \
   "https://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
   --data-urlencode "columns=c101_0_0 as variable_name"
