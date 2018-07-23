@@ -127,11 +127,13 @@ $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 You can run the `app.py` script only with the `--help` parameter to see the options you can specify. Other options here are `--users-file` (the path of a YAML file with a list of users, thus this enables HTTP Basic Auth), and `--ssl-mode` (which enables SSL with Flask in adhoc mode). We'll show examples of these below with Gunicorn, and later using the ukbREST Docker image when [loading real UK Biobank data](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data).
 
 
-## Using Gunicorn (for production)
+## Using Gunicorn
 [Gunicorn](http://gunicorn.org/) is a python WSGI HTTP Server ready for production purposes. In this case, you specify HTTP related parameters using Gunicorn arguments, and ukbREST options using environmental variables.
 
+Assuming you are located in the repository folder, you can run these commands:
 ```
-$ export ... COMPLETE HERE
+$ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
+$ conda activate ukbrest
 $ gunicorn \
   --log-file=- \
   -k eventlet \
@@ -139,8 +141,16 @@ $ gunicorn \
   --timeout 10000 \
   -b 0.0.0.0:5000 \
   ukbrest.wsgi:app
+[2018-07-23 17:07:13 -0500] [51182] [INFO] Starting gunicorn 19.7.1
+[2018-07-23 17:07:13 -0500] [51182] [INFO] Listening at: http://0.0.0.0:5000 (51182)
+[2018-07-23 17:07:13 -0500] [51182] [INFO] Using worker: eventlet
+[2018-07-23 17:07:13 -0500] [51185] [INFO] Booting worker with pid: 51185
+[...]
 ```
 
+If you compare the environment variable `UKBREST_DB_URI` specified here with the one used when running the ukbREST docker image, you'll notice just one difference: the host here is `localhost`, while with the ukbREST container must be `pg` (the name of the PostgreSQL container).
+
+Two common features you would probably like in a real scenario is **authentication** (to specify a list of users authorized to access the data) and **SSL encryption**. At the moment, ukbREST has support for both features, but regarding the former only HTTP Basic Authentication is supported. This means that *you should activate also SSL when using authentication* since with HTTP Basic Auth send the user and password in cleartext.
 
 ### HTTP Basic authentication
 and with gunicorn: UKBREST_HTTP_USERS_FILE_PATH variable
