@@ -61,7 +61,7 @@ $ docker run --rm --net ukb \
   -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/phenotype \
   -e UKBREST_GENOTYPE_BGEN_SAMPLE_FILE="impv2.sample" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
-  hakyimlab/ukbrest:stable --load
+  hakyimlab/ukbrest --load
 [...]
 2018-07-20 22:50:34,962 - ukbrest - INFO - Loading finished!
 </pre>
@@ -99,7 +99,7 @@ Now all your data is inside the PostgreSQL database. You just need to start the 
 <pre>
 $ docker run --rm --net ukb -p 5000:5000 \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
-  hakyimlab/ukbrest:stable
+  hakyimlab/ukbrest
 2018-07-23 16:15:13,902 - ukbrest - WARNING - The genotype directory does not exist. You have to mount it using the option "-v hostDir:/var/lib/genotype" of "docker run"
 [2018-07-23 16:15:14 +0000] [1] [INFO] Starting gunicorn 19.7.1
 [2018-07-23 16:15:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
