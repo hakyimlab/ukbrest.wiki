@@ -113,6 +113,10 @@ $ docker run --rm --net ukb \
 [2018-07-23 16:06:38 +0000] [13] [INFO] Booting worker with pid: 13
 </pre>
 
+* this is run using Gunicorn inside the Docker container
+* by default, 4 workers
+* as you can see, no .bgen files nor .bgi were found, because we didn't provide a genotype directory
+
 ## Using Flask
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
