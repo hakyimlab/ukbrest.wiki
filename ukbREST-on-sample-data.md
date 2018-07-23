@@ -130,10 +130,9 @@ You can run the `app.py` script only with the `--help` parameter to see the opti
 ## Using Gunicorn
 [Gunicorn](http://gunicorn.org/) is a python WSGI HTTP Server ready for production purposes. In this case, you specify HTTP related parameters using Gunicorn arguments, and ukbREST options using environmental variables.
 
-Assuming you are located in the repository folder, you can run these commands:
+Assuming you are located in the repository folder and you activated your `ukbrest` python environment (`conda activate ukbrest`), you can run these commands:
 ```
 $ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
-$ conda activate ukbrest
 $ gunicorn \
   --log-file=- \
   -k eventlet \
@@ -148,14 +147,33 @@ $ gunicorn \
 [...]
 ```
 
-If you compare the environment variable `UKBREST_DB_URI` specified here with the one used when running the ukbREST docker image, you'll notice just one difference: the host here is `localhost`, while with the ukbREST container must be `pg` (the name of the PostgreSQL container).
+If you compare the environment variable `UKBREST_DB_URI` specified here with the one used when running the [ukbREST docker image](#using-the-ukbrest-docker-image-1), you'll notice just one difference: the host here is `localhost`, while with the ukbREST container must be `pg` (the name of the PostgreSQL container).
 
 Two common features you would probably like in a real scenario is **authentication** (to specify a list of users authorized to access the data) and **SSL encryption**. At the moment, ukbREST has support for both features, but regarding the former only HTTP Basic Authentication is supported. This means that *you should activate also SSL when using authentication* since with HTTP Basic Auth send the user and password in cleartext.
 
 ### HTTP Basic authentication
-and with gunicorn: UKBREST_HTTP_USERS_FILE_PATH variable
+To activate HTTP Basic authentication with Gunicorn you have to use environmental variables. This is the same if using the ukbREST docker image, where you set the variables using the `-e` docker option.
 
-IMPORTANT: basic authentication and SSL should be used together, since with HTTP Basic auth the user and password are sent unencrypted. This two parameters are separated now because in the future other authentication method could be added.
+You first need a users file. Let's assume you havea file stored in `/tmp/users` with this content:
+```
+user1: password1
+user2: password2
+```
+
+Then you run ukbREST with this command:
+```
+$ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
+$ export UKBREST_HTTP_USERS_FILE_PATH="/tmp/users"
+$ gunicorn \
+  --log-file=- \
+  -k eventlet \
+  --workers=4 \
+  --timeout 10000 \
+  -b 0.0.0.0:5000 \
+  ukbrest.wsgi:app
+```
+
+TODO: here we need an example to show that this is working.
 
 ### SSL support
 Generate certificate and private key (it will ask a few questions):
@@ -190,7 +208,9 @@ then you can distribute the certificate file `cert.pem` to your team members.
 
 assuming environment variables are set:
 ```
-gunicorn \
+$ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
+$ export UKBREST_HTTP_USERS_FILE_PATH="/tmp/users"
+$ gunicorn \
   --log-file=- \
   -k eventlet \
   --workers=4 \
