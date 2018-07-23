@@ -88,7 +88,7 @@ The previous steps created the necessary tables in your PostgreSQL instance. If 
 
 
 # Load additional files
-ukbREST allows you to load any extra data about samples. For example, you can load the Sample-QC or relatedness files, which in previous releases they were delivered separately (not in CSV files). We'll cover this later.
+ukbREST allows you to load any extra data about samples. For example, you can load the Sample-QC or relatedness files, which in previous releases they were delivered separately (not in CSV files). We'll cover this [later](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data).
 
 
 # Start ukbREST server
