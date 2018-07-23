@@ -1,3 +1,23 @@
+Table of Contents
+=================
+
+   * [Run PostgreSQL using Docker](#run-postgresql-using-docker)
+   * [Load sample CSV data into PostgreSQL](#load-sample-csv-data-into-postgresql)
+      * [Using Python scripts](#using-python-scripts)
+      * [Using ukbREST Docker image](#using-ukbrest-docker-image)
+      * [PostgreSQL data schema](#postgresql-data-schema)
+   * [Load additional files](#load-additional-files)
+   * [Start ukbREST server](#start-ukbrest-server)
+      * [Start server with Flask (for testing)](#start-server-with-flask-for-testing)
+         * [HTTP Basic authentication](#http-basic-authentication)
+         * [SSL support](#ssl-support)
+      * [Start server with Gunicorn (for production)](#start-server-with-gunicorn-for-production)
+         * [HTTP Basic authentication](#http-basic-authentication-1)
+         * [SSL support](#ssl-support-1)
+   * [Query examples](#query-examples)
+      * [From command line](#from-command-line)
+      * [From YAML query file](#from-yaml-query-file)
+
 These instructions are intended to walk you though the loading of sample data into the database and make some queries. Here we show how to do it using both approaches: either if you installed the ukbREST Docker image or if you are running the ukbREST code natively.
 
 You need to clone/download this repository.
@@ -30,7 +50,7 @@ $ python ukbrest/load_data.py \
 2018-07-18 10:28:43,772 - ukbrest - INFO - Loading finished!
 ```
 
-Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` files) was loaded into the PostgreSQL database.
+Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` files) was loaded into the PostgreSQL database. We explain the schema of this database [below](#postgresql-data-schema).
 
 ## Using ukbREST Docker image
 You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is:
