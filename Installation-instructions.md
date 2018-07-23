@@ -48,10 +48,8 @@ You will see all the output in the terminal. You can stop the server with the us
 To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), you need to [install Docker](#docker-installation) first. Once that's done, open a new terminal and download our image:
 
 ```
-$ docker pull hakyimlab/ukbrest:stable
+$ docker pull hakyimlab/ukbrest
 ```
-
-Always use our `stable` image for production, unless you want to try out our latest image (not recommended).
 
 Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) to [play with sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries).
 
