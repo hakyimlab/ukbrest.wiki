@@ -55,7 +55,7 @@ Now the sample data in `tests/data/pheno2sql/example14/` (`.csv` and `.html` fil
 ## Using ukbREST Docker image
 You can also do exactly the same but using the [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/). The command in this case is:
 <pre>
-docker run --rm --net ukb \
+$ docker run --rm --net ukb \
   -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/genotype \
   -v <b>/Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/</b>:/var/lib/phenotype \
   -e UKBREST_GENOTYPE_BGEN_SAMPLE_FILE="impv2.sample" \
