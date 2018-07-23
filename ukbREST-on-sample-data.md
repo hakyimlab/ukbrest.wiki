@@ -96,6 +96,23 @@ Now all your data is inside the PostgreSQL database. You just need to start the 
 
 ## Using the ukbREST Docker image 
 
+<pre>
+$ docker run --rm --net ukb \
+  -v /Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/:/var/lib/genotype \
+  -e UKBREST_SQL_CHUNKSIZE="10000" \
+  -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+  hakyimlab/ukbrest:stable
+2018-07-23 16:06:38,690 - ukbrest - WARNING - No .bgen files were found in the genotype directory
+2018-07-23 16:06:38,691 - ukbrest - WARNING - No .bgi files were found in the genotype directory
+[2018-07-23 16:06:38 +0000] [1] [INFO] Starting gunicorn 19.7.1
+[2018-07-23 16:06:38 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2018-07-23 16:06:38 +0000] [1] [INFO] Using worker: eventlet
+[2018-07-23 16:06:38 +0000] [10] [INFO] Booting worker with pid: 10
+[2018-07-23 16:06:38 +0000] [11] [INFO] Booting worker with pid: 11
+[2018-07-23 16:06:38 +0000] [12] [INFO] Booting worker with pid: 12
+[2018-07-23 16:06:38 +0000] [13] [INFO] Booting worker with pid: 13
+</pre>
+
 ## Using Flask
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
