@@ -1,6 +1,7 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Using Flask](#using-flask)
    * [Using Gunicorn](#using-gunicorn)
       * [HTTP Basic authentication](#http-basic-authentication)
