@@ -65,7 +65,20 @@ $ docker run --rm --net ukb \
 2018-07-20 22:50:34,962 - ukbrest - INFO - Loading finished!
 </pre>
 
-Note that here we need to specify the full path of our directory. Using the Docker image seems more complicated, but you don't have to install any dependencies. We'll cover this in more detail later.
+This creates a container, runs the data loading code into PostgreSQL, and quits.
+
+Note that here we need to specify the full path of our directory. Using the Docker image seems more complicated, but you don't have to install any dependencies. Here is a brief explanation of the parameters:
+
+* `--rm`: it means that the container will be removed after finishing.
+* `--net ukb`: specifies the network name you created in the installation instructions. Both PostgreSQL and ukbREST must run inside the same network.
+* `-v /my/local/path/with/genotypes:/var/lib/genotype`: with `-v` you mount a local path inside the container. Here you are saying that your local path `/my/local/path/with/genotypes` has the BGEN files and their sample file.
+* `-v /my/local/path/with/phenotypes:/var/lib/phenotype`: here you specify your local path where the data resides (.csv and .html files). Although here we have simulate data (and the phenotypes and genotypes directory is the same), you generate these files using the `ukbconv` utility provided by the UK Biobank.
+* `-e UKBREST_GENOTYPE_BGEN_SAMPLE_FILE="impv2.sample"`: the `-e` parameter in Docker means that you want to specify an environmental variable. ukbREST supports many of these variables that let you change the behavior. In this case, `UKBREST_GENOTYPE_BGEN_SAMPLE_FILE` specifies the name of the BGEN sample file, which is relative to `/var/lib/genotype`.
+* `-e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb"`: here we specified another environmental variable, `UKBREST_DB_URI`, which is the connection string to PostgreSQL. `test`/`test` is our user/password, `pg` is the name of the container and `ukb` the database name (you specified both of these when running the container.
+* `--load`: indicates to load the main data (csv and html).
+
+You can specify/change many environmental variables with `-e`. You can take a look at the full list in [this page](https://github.com/hakyimlab/ukbrest/wiki/Environmental-variables-for-the-ukbREST-Docker-image).
+
 
 ## PostgreSQL data schema
 That's it, your data is now loaded into PostgreSQL. Below you have some more technical details about this, but it is not necessary to read it, and you can go to the next section in this page.
