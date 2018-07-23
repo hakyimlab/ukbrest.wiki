@@ -95,6 +95,7 @@ ukbREST allows you to load any extra data about samples. For example, you can lo
 Now all your data is inside the PostgreSQL database. You just need to start the server. You can do this in several ways, and depending on your use case, you can pick the most appropriate for you. The easiest, as already mentioned, is to use the ukbREST Docker image. If you choose to run the server natively, you can run Flask for testing purposes or Gunicorn for production.
 
 ## Using the ukbREST Docker image 
+TODO: update this output with new docker image
 
 <pre>
 $ docker run --rm --net ukb -p 5000:5000 \
@@ -111,15 +112,17 @@ $ docker run --rm --net ukb -p 5000:5000 \
 [...]
 </pre>
 
-* this is run using Gunicorn inside the Docker container
-* by default, 4 workers
-* as you can see, no .bgen files nor .bgi were found, because we didn't provide a genotype directory
-* some warning: we'll cover this in the real uk biobank data loading
+This will run ukbREST using our Docker image. Behind the scenes it runs Gunicorn. You should take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) to see how it is setup, particularly to environment variables `WEB_CONCURRENCY ` and `GUNICORN_CMD_ARGS` to change the number of workers (4 by default) and other Gunicorn options, respectively.
+
 
 ## Using Flask
+If for some reason you don't want to use the ukbREST Docker image, then you can run the code directly in your Python environment. Assuming you already followed the [installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions), you can simply run:
+
 ```
 $ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
 ```
+
+You can run the `app.py` script only with the `--help` parameter to see the options you can specify.
 
 ### HTTP Basic authentication
 TODO: example with http basic authentication: --users-file
