@@ -92,24 +92,27 @@ ukbREST allows you to load any extra data about samples. For example, you can lo
 Now all your data is inside the PostgreSQL database. You just need to start the server. You can do this in several ways, and depending on your use case, you can pick the most appropriate for you. The easiest, as already mentioned, is to use the ukbREST Docker image. If you choose to run the server natively, you can run Flask for testing purposes or Gunicorn for production.
 
 ## Using the ukbREST Docker image 
-TODO: update this output with new docker image
+This is the command to run the ukbREST server using the docker image:
 
 <pre>
 $ docker run --rm --net ukb -p 5000:5000 \
+  -v /Users/miltondp/projects/ukbrest/tests/data/example01:/var/lib/genotype \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   hakyimlab/ukbrest
-2018-07-23 16:15:13,902 - ukbrest - WARNING - The genotype directory does not exist. You have to mount it using the option "-v hostDir:/var/lib/genotype" of "docker run"
-[2018-07-23 16:15:14 +0000] [1] [INFO] Starting gunicorn 19.7.1
-[2018-07-23 16:15:14 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
-[2018-07-23 16:15:14 +0000] [1] [INFO] Using worker: eventlet
-[2018-07-23 16:15:14 +0000] [10] [INFO] Booting worker with pid: 10
-[2018-07-23 16:15:14 +0000] [11] [INFO] Booting worker with pid: 11
-[2018-07-23 16:15:14 +0000] [12] [INFO] Booting worker with pid: 12
-[2018-07-23 16:15:14 +0000] [13] [INFO] Booting worker with pid: 13
+[2018-07-23 23:01:11 +0000] [1] [INFO] Starting gunicorn 19.7.1
+[2018-07-23 23:01:11 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
+[2018-07-23 23:01:11 +0000] [1] [INFO] Using worker: eventlet
+[2018-07-23 23:01:11 +0000] [10] [INFO] Booting worker with pid: 10
+[2018-07-23 23:01:11 +0000] [11] [INFO] Booting worker with pid: 11
+[2018-07-23 23:01:11 +0000] [12] [INFO] Booting worker with pid: 12
+[2018-07-23 23:01:11 +0000] [13] [INFO] Booting worker with pid: 13
+2018-07-23 23:01:11,947 - ukbrest - WARNING - UKBREST_SQL_CHUNKSIZE was not set, no chunksize for SQL queries, what can lead to memory problems.
 [...]
 </pre>
 
-This will run ukbREST using our Docker image. Behind the scenes it runs Gunicorn. You should take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) to see how it is setup, particularly to environment variables `WEB_CONCURRENCY ` and `GUNICORN_CMD_ARGS` to change the number of workers (4 by default) and other Gunicorn options, respectively.
+COMPLETE THIS GENOTYPE FILE FORMAT NEEDED: This will run ukbREST using our Docker image. For this example, we are reading
+
+Behind the scenes it runs Gunicorn. You should take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) to see how it is setup, particularly to environment variables `WEB_CONCURRENCY ` and `GUNICORN_CMD_ARGS` to change the number of workers (4 by default) and other Gunicorn options, respectively.
 
 ## Using other methods
 There could be cases where you cannot run Docker. In those, you need to run the code directly using your Python environment. Please, follow [these other page](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker) where you can find instructions to run the ukbREST server using Flask (for testing purposes) or Gunicorn (for production) without Docker. That page also covers how to activate **HTTP Basic Authentication** and **SSL**.
