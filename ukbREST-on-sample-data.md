@@ -97,7 +97,7 @@ Now all your data is inside the PostgreSQL database. You just need to start the 
 ## Using the ukbREST Docker image 
 
 <pre>
-$ docker run --rm --net ukb \
+$ docker run --rm --net ukb -p 5000:5000 \
   -v /Users/miltondp/projects/ukbrest/tests/data/pheno2sql/example14/:/var/lib/genotype \
   -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
@@ -203,10 +203,18 @@ gunicorn \
 
 ## From command line
 ```
-curl -G\
+$ curl -G \
   -HAccept:text/csv \
   "http://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
   --data-urlencode "columns=c101_0_0 as variable_name"
+
+eid,variable_name
+1000010,NA
+1000021,0.0401
+1000030,NA
+1000041,0.5632
+1000050,0.4852
+1000061,0.1192
 ```
 
 if you are querying the server and this is running with SSL, you can use ``--cacert``:
