@@ -145,3 +145,13 @@ eid,variable_name
 In this case you asked for data field `101` (instance 0 and array 0) and CSV format. You also asked to rename that column in the CSV file by `variable_name`.
 
 ## Genotype data
+In this example you can query for all variants between positions 0 and 1000 in chromosome 1 (all these parameters are highlighted in bold):
+
+<pre>
+$ curl -G \
+  -HAccept:application/octel-stream \
+  "http://localhost:5000/ukbrest/api/v1.0/genotype/<b>1</b>/positions/<b>0/1000</b>" \
+  > test.bgen
+</pre>
+
+Check out the [genotype query page](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries) for more examples.
