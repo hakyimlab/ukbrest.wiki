@@ -1,3 +1,3 @@
 # Genotype queries
 
-check tests and put all example queries here: positions, sending rsids, sending files, etc.
+TODO: check tests and put all example queries here: positions, sending rsids, sending files, etc.
