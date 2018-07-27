@@ -144,6 +144,19 @@ eid,variable_name
 
 In this case you asked for data field `101` (instance 0 and array 0) and CSV format. You also asked to rename that column in the CSV file by `variable_name`.
 
+If have a more complex data request need (for instance, you need to filter samples out, have different data specifications and so) you can use YAML file to specify your data needs:
+
+```
+$ cat query.yml
+COMPLETE
+
+$ curl -X POST \
+  -H "Accept: text/csv" \
+  -F file=query.yml
+  -F section=data
+  http://localhost:5000/ukbrest/api/v1.0/query
+```
+
 ## Genotype data
 In this example you can query for all variants between positions 0 and 1000 in chromosome 1 (all these parameters are highlighted in bold):
 
