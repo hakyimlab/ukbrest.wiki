@@ -9,3 +9,9 @@ curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --d
 ```
 
 # Using a YAML file
+
+# TODO
+check code and document all possible options:
+* text/plink2
+* text/bgenie
+* other parameters
