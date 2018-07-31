@@ -24,3 +24,10 @@ to download all coding files using the `download_codings.sh` script:
 $ mkdir /tmp/codings && cd /mnt/codings
 $ [...]/misc/download_codings.sh all_codings.txt
 ```
+
+# Encoding errors with CSV files
+
+1. TODO: Problems with CSV files encodings.
+   1. Describe what happens when we found this error.
+   1. How to specify different encodings for different files.
+   1. the encoding issues could depend on the data fields you have access to in your application.
