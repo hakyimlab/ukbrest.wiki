@@ -1,12 +1,10 @@
 # Load real UK Biobank data
 
-use only the ukbREST Docker image here.
-
-use only disjunctive datasets (unique set of data fields). TRY and see what happens when we do not follow this.
-
-mention ukbconv commands to get csv and html files.
-
-when showing how to run the server, show examples using HTTP Basic auth and SSL using the Docker image of ukbREST.
+TODO list for this page:
+* Mention ukbconv commands to get csv and html files.
+* What happens when CSV files have overlapping data-fields.
+* Move content from [here](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker),
+about authentication and SSL to this page.
 
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
@@ -106,11 +104,3 @@ TODO
 
 load data dictionary (for this I need to ask people to create a conda environment; and also
 move code I have into this repository)
-
-# Encoding errors with CSV files
-TODO
-
-1. TODO: Problems with CSV files encodings.
-   1. Describe what happens when we found this error.
-   1. How to specify different encodings for different files.
-   1. the encoding issues could depend on the data fields you have access to in your application.
