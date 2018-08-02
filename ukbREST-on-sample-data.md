@@ -152,8 +152,8 @@ COMPLETE
 
 $ curl -X POST \
   -H "Accept: text/csv" \
-  -F file=query.yml
-  -F section=data
+  -F file=query.yml \
+  -F section=data \
   http://localhost:5000/ukbrest/api/v1.0/query
 ```
 
