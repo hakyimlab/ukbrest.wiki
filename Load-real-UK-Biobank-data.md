@@ -8,6 +8,28 @@ mention ukbconv commands to get csv and html files.
 
 when showing how to run the server, show examples using HTTP Basic auth and SSL using the Docker image of ukbREST.
 
+# Unicode decoding errors
+When loading real UK Biobank data, you could find this error:
+
+```
+2018-08-01 23:53:52,219 - ukbrest - INFO - Working on /var/lib/phenotype/example15_00.csv
+[...]
+2018-08-01 23:53:52,378 - ukbrest - WARNING - No encodings.txt found, assuming utf-8
+2018-08-01 23:53:52,530 - ukbrest - ERROR - Unicode decoding error when reading CSV file. Activate debug to show more details.
+```
+
+That means the CSV has a wrong unicode. To fix it, you need to specify the correct encoding
+for that file in a text file named `encodings.txt` in your phenotype folder
+(where you have your CSV/HTML files). For the example message below (where the file being loaded is `example15_00.csv`), the content of your `encodings.txt` file should be:
+
+```
+example15_00.csv latin1
+```
+
+The `encodings.txt` file has one line per CSV file. You just need to specify those with encoding
+mismatches, for the rest `utf-8` is used.
+
+
 # Codings
 Once the loading process finishes, you can get all the data field codings by connecting to the
 PostgreSQL database and exporting a list of codings:
