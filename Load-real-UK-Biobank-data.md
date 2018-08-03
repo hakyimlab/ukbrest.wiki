@@ -33,14 +33,14 @@ Once the loading process finishes, you can get all the data field codings by con
 PostgreSQL database and exporting a list of codings:
 
 ```sql
-\copy (select distinct coding from fields where coding is not null) to /mnt/all_codings.txt (format csv)
+\copy (select distinct coding from fields where coding is not null) to /tmp/all_codings.txt (format csv)
 ```
 
-The file `/mnt/all_codings.txt` is just a list of coding numbers, one per line, that you can use
+The file `/tmp/all_codings.txt` is just a list of coding numbers, one per line, that you can use
 to download all coding files using the `download_codings.sh` script:
 
 ```bash
-$ mkdir /tmp/codings && cd /mnt/codings
+$ mkdir /tmp/codings && cd /tmp/codings
 $ [...]/misc/download_codings.sh all_codings.txt
 ```
 
