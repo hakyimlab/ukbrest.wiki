@@ -33,8 +33,7 @@ Once the loading process finishes, you can get all the data field codings by con
 PostgreSQL database and exporting a list of codings:
 
 ```sql
-\copy (select distinct coding from fields where coding is not null)
-to /mnt/all_codings.txt (format csv)
+\copy (select distinct coding from fields where coding is not null) to /mnt/all_codings.txt (format csv)
 ```
 
 The file `/mnt/all_codings.txt` is just a list of coding numbers, one per line, that you can use
