@@ -41,7 +41,7 @@ to download all coding files using the `download_codings.sh` script:
 
 ```bash
 $ mkdir /tmp/codings && cd /tmp/codings
-$ [...]/misc/download_codings.sh all_codings.txt
+$ [UKBREST_CODE]/utils/scripts/download_codings.sh /tmp/all_codings.txt
 ```
 
 When you downloaded all coding files (with names like `coding_100329.tsv` for coding code 100329), place them in a
