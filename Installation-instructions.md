@@ -42,6 +42,9 @@ $ docker run --rm --name pg --net ukb -e POSTGRES_USER=test \
 
 You will see all the output in the terminal. You can stop the server with the usual `Ctrl-C`. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`. Refer to the Docker documentation for more information on how to manage your containers and images.
 
+**IMPORTANT:** the above command runs PostgreSQL with default settings, which could make it work *really slow*.
+Take a look at the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) page to see how
+to change the database settings to [tune it for your hardware](https://pgtune.leopard.in.ua/#/).
 
 # ukbREST Installation
 ## Using the ukbREST Docker image
