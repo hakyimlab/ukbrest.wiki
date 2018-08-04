@@ -1,11 +1,5 @@
 # Load real UK Biobank data
 
-TODO list for this page:
-* Mention ukbconv commands to get csv and html files.
-* What happens when CSV files have overlapping data-fields.
-* Move content from [here](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker),
-about authentication and SSL to this page.
-
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
 
@@ -103,3 +97,10 @@ TODO
 
 load data dictionary (for this I need to ask people to create a conda environment; and also
 move code I have into this repository)
+
+# Pending tasks
+
+* Mention ukbconv commands to get csv and html files.
+* What happens when CSV files have overlapping data-fields.
+* Move content from [here](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker),
+about authentication and SSL to this page.
