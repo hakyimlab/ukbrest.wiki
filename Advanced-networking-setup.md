@@ -8,7 +8,7 @@ When ukbREST is setup to work in a network to receive queries by several users, 
 ## User authentication
 User authentication in ukbREST is provided using HTTP Basic Authentication. You should really use this with SSL encryption too, as described below.
 
-To activate it you have to use environmental variables using the Docker's `-e` parameter. First of all, you need a users file. Let's assume you have a file stored in `/tmp/users` with this content:
+To activate it you have to use environmental variables using the Docker's `-e` parameter. First of all, you need a users file. Let's assume you have a file stored in `~/users` with this content:
 ```
 user1: password1
 user2: password2
@@ -19,13 +19,13 @@ Then you run ukbREST with this command:
 $ docker run --rm --net ukb -p <b>5000:5000</b> \
   -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
-  <b>-v /tmp/users:/etc/ukbrest_users</b> \
+  <b>-v ~/users:/etc/ukbrest_users</b> \
   <b>-e UKBREST_HTTP_USERS_FILE_PATH="/etc/ukbrest_users"</b> \
   hakyimlab/ukbrest
 </pre>
 
 Note that with parameter `-p` we are not using `127.0.0.1` anymore, since now we want to make others be able
-to access our ukbREST instance. We have mounted our local users file inside Docker (`-v /tmp/users:...`) and
+to access our ukbREST instance. We have mounted our local users file inside Docker (`-v ~/users:...`) and
 specified this path using the environmental variable `UKBREST_HTTP_USERS_FILE_PATH`. ukbREST will automatically hash your passwords when the users file is read.
 
 Make sure this is working properly by trying to request data with a wrong user/password, and with a valid
@@ -49,7 +49,7 @@ To use SSL you need a certificate. Generate certificate and private key with thi
 (it will ask a few questions):
 
 <pre>
-$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out /tmp/cert.pem -keyout /tmp/key.pem -days 365
+$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out ~/cert.pem -keyout ~/key.pem -days 365
 Generating a 4096 bit RSA private key
 .......................................................................++
 .....................................................................................++
@@ -82,10 +82,10 @@ you have to use a command like this:
 $ docker run --rm --net ukb -p 5000:5000 \
   -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
-  -v /tmp/users:/etc/ukbrest_users \
+  -v ~/users:/etc/ukbrest_users \
   -e UKBREST_HTTP_USERS_FILE_PATH="/etc/ukbrest_users" \
-  <b>-v /tmp/key.pem:/etc/ukbrest_key.pem</b> \
-  <b>-v /tmp/cert.pem:/etc/ukbrest_cert.pem</b> \
+  <b>-v ~/key.pem:/etc/ukbrest_key.pem</b> \
+  <b>-v ~/cert.pem:/etc/ukbrest_cert.pem</b> \
   <b>-e GUNICORN_CMD_ARGS="--log-file=- -k eventlet -w 4 --timeout 10000 -b 0.0.0.0:5000 --certfile /etc/ukbrest_cert.pem --keyfile /etc/ukbrest_key.pem"</b> \
   hakyimlab/ukbrest
 
