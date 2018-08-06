@@ -42,10 +42,12 @@ $ curl -s -G \
 
 It should work if you use the `-u USER:PASS` parameter with a valid user/pass.
 
-## Data encryption
-Generate certificate and private key (it will ask a few questions):
+## Data encryption with SSL
+To use SSL you need a certificate. Generate certificate and private key with this command
+(it will ask a few questions):
+
 <pre>
-$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
+$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out /tmp/cert.pem -keyout /tmp/key.pem -days 365
 Generating a 4096 bit RSA private key
 .......................................................................++
 .....................................................................................++
@@ -63,27 +65,27 @@ State or Province Name (full name) [Some-State]:<b>Illinois</b>
 Locality Name (eg, city) []:<b>Chicago</b>
 Organization Name (eg, company) [Internet Widgits Pty Ltd]:<b>The University of Chicago</b>
 Organizational Unit Name (eg, section) []:<b>ImLab - Section of Genetic Medicine</b>
-Common Name (e.g. server FQDN or YOUR name) []:<b>127.0.0.1</b>
+Common Name (e.g. server FQDN or YOUR name) []:<b>IP ADDRESS OR HOST</b>
 Email Address []:
 </pre>
 
 This certificate will be valid for 365 days; check out documentation of openssl for more options.
-
-Pay special attention to `Common Name`, where I used the IP address of the host with the ukbREST server; clients will use this address to connect.
-
+Pay special attention to `Common Name` field: clients will use this address to connect to the ukbREST server.
 Then you can distribute the certificate file `cert.pem` to your team members.
 
-You run Gunicorn like this to activate SSL and authentication at the same time:
-```
-$ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
-$ export UKBREST_HTTP_USERS_FILE_PATH="/tmp/users"
-$ gunicorn \
-  --log-file=- \
-  -k eventlet \
-  --workers=4 \
-  --timeout 10000 \
-  -b 0.0.0.0:5000 \
-  --certfile cert.pem \
-  --keyfile key.pem \
-  ukbrest.wsgi:app
-```
+To enable SSL encryption in ukbREST (in addition to HTTP Basic authentication),
+you have to use a command like this:
+
+<pre>
+$ docker run --rm --net ukb -p 5000:5000 \
+  -e UKBREST_SQL_CHUNKSIZE="10000" \
+  -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+  -v /tmp/users:/etc/ukbrest_users \
+  -e UKBREST_HTTP_USERS_FILE_PATH="/etc/ukbrest_users" \
+  <b>-v /tmp/key.pem:/etc/ukbrest_key.pem</b> \
+  <b>-v /tmp/cert.pem:/etc/ukbrest_cert.pem</b> \
+  <b>-e GUNICORN_EXTRA_ARGS="--certfile /etc/ukbrest_cert.pem --keyfile /etc/ukbrest_key.pem"</b> \
+  hakyimlab/ukbrest
+</pre>
+
+now you need to use https instead of http; it should not work with http.
