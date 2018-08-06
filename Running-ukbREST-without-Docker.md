@@ -118,7 +118,7 @@ $ gunicorn \
 Once you activated authentication and SSL, you can use `curl` from the command line to make a query like the one below.
 
 <pre>
-$ curl -G\
+$ curl -G \
   <b>-u user1:password1</b> \
   <b>--cacert cert.pem</b> \
   -HAccept:text/csv \
