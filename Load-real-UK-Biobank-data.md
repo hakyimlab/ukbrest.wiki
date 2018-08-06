@@ -1,5 +1,3 @@
-# Load real UK Biobank data
-
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
 
