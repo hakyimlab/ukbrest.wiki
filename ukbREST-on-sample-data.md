@@ -95,10 +95,12 @@ Now all your data is inside the PostgreSQL database. You just need to start the 
 This is the command to run the ukbREST server using the docker image:
 
 <pre>
-$ docker run --rm --net ukb -p 5000:5000 \
+$ docker run --rm --net ukb -p 127.0.0.1:5000:5000 \
   -v /Users/miltondp/projects/ukbrest/tests/data/example01:/var/lib/genotype \
+  -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   hakyimlab/ukbrest
+
 [2018-07-23 23:01:11 +0000] [1] [INFO] Starting gunicorn 19.7.1
 [2018-07-23 23:01:11 +0000] [1] [INFO] Listening at: http://0.0.0.0:5000 (1)
 [2018-07-23 23:01:11 +0000] [1] [INFO] Using worker: eventlet
