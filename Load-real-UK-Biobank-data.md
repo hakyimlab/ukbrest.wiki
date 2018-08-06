@@ -96,10 +96,19 @@ A new table for each file will be created, that you can later use to make your q
 With this method you can load other kinds of data of samples. Just put the files in the `samples_data` folder with `.txt` extension and then run the command above. You can specify the ID columns with `--identifier-columns` (the format is `file1.txt:column1 file2.txt:column2`), skip some columns with `--skip-columns` (the format is
 `file1.txt:column1 file2.txt:column2,column3`), and specify file separators with `--separators` (`file1.txt:, file2.txt:;`).
 
-<!--
-# Load withdrawals
-TODO
 
+# Load withdrawals
+You can also load a list of participant ID who have withdrawn consent to continue participating in the study.
+You get this list from the UK Biobank as a CSV file (in fact, they are files with just one ID per line, with no header); place all these files in a folder, for example, `~/withdrawls`, and run this command:
+
+```
+$ docker run --rm --net ukb \
+  -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+  -v ~/withdrawls:/var/lib/withdrawals \
+  hakyimlab/ukbrest --load-withdrawals
+```
+
+<!--
 # Load data dictionary
 TODO
 
