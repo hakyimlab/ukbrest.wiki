@@ -34,7 +34,7 @@ one. For instance, if you try to make this query from the same machine or anothe
 <pre>
 $ curl -G \
   -HAccept:text/csv \
-  http://nsit-dhcp-128-135-76-116.uchicago.edu:5000/ukbrest/api/v1.0/phenotype \
+  http://<b>REMOTE_ADDRESS</b>:5000/ukbrest/api/v1.0/phenotype \
   --data-urlencode "columns=c50_0_0 as height" \
   --data-urlencode "columns=c21002_1_0 as weight"
 
