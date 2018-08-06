@@ -84,10 +84,8 @@ is `file1.txt:column1 file2.txt:column2`), skip some columns with `--skip-column
 `file1.txt:column1 file2.txt:column2,column3`), and specify file separators with `--separators`
 (`file1.txt:, file2.txt:;`).
 
+<!--
 # Load withdrawals
-TODO
-
-# Some useful SQL functions
 TODO
 
 # Load data dictionary
@@ -102,3 +100,4 @@ move code I have into this repository)
 * What happens when CSV files have overlapping data-fields.
 * Move content from [here](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker),
 about authentication and SSL to this page.
+-->
