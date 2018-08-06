@@ -84,7 +84,7 @@ $ docker run --rm --net ukb -p 5000:5000 \
   -e UKBREST_HTTP_USERS_FILE_PATH="/etc/ukbrest_users" \
   <b>-v /tmp/key.pem:/etc/ukbrest_key.pem</b> \
   <b>-v /tmp/cert.pem:/etc/ukbrest_cert.pem</b> \
-  <b>-e GUNICORN_EXTRA_ARGS="--certfile /etc/ukbrest_cert.pem --keyfile /etc/ukbrest_key.pem"</b> \
+  <b>-e GUNICORN_CMD_ARGS="--log-file=- -k eventlet -w 4 --timeout 10000 -b 0.0.0.0:5000 --certfile /etc/ukbrest_cert.pem --keyfile /etc/ukbrest_key.pem"</b> \
   hakyimlab/ukbrest
 </pre>
 
