@@ -59,7 +59,7 @@ Once finished, you'll have in your database a table called `codings`, that will 
 for instance, ICD10 codes (through [data-coding 19](http://biobank.ctsu.ox.ac.uk/showcase/coding.cgi?id=19) in this case).
 
 # Loading other types of data
-you can load other types of samples data, like Sample-QC and relatedness (See
+You can load other types of samples data, like Sample-QC and relatedness (See
 [this page](http://biobank.ndph.ox.ac.uk/showcase/label.cgi?id=100314) for more
 information). To do that, create a folder
 `/mnt/ukbrest/phenotype/samples_data` and copy the Sample-QC file (`ukb_sqc_vZ.txt`)
