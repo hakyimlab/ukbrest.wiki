@@ -63,8 +63,8 @@ If you enter '.', the field will be left blank.
 Country Name (2 letter code) [AU]:<b>US</b>
 State or Province Name (full name) [Some-State]:<b>Illinois</b>
 Locality Name (eg, city) []:<b>Chicago</b>
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:<b>The University of Chicago</b>
-Organizational Unit Name (eg, section) []:<b>ImLab - Section of Genetic Medicine</b>
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:<b>Your institution</b>
+Organizational Unit Name (eg, section) []:<b>Your Unit</b>
 Common Name (e.g. server FQDN or YOUR name) []:<b>IP ADDRESS OR HOST</b>
 Email Address []:
 </pre>
