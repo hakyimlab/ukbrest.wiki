@@ -74,7 +74,7 @@ docker run --rm --net ukb \
   -v /mnt/ukbrest/genotype/:/var/lib/genotype \
   -v /mnt/ukbrest/phenotype/:/var/lib/phenotype \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
-  miltondp/ukbrest --load-samples-data --identifier-columns relatedness.txt:ID1,ID2
+  hakyimlab/ukbrest --load-samples-data --identifier-columns relatedness.txt:ID1,ID2
 ```
 
 A new table for each file will be created, that you can later use to make your queries.
