@@ -3,3 +3,4 @@
     1. [Installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions)
     1. [Load and query using sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data)
 1. [Load real UK Biobank data](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data)
+1. [Advanced networking setups](https://github.com/hakyimlab/ukbrest/wiki/Advanced-networking-setup)
