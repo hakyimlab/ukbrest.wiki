@@ -27,8 +27,10 @@ The `encodings.txt` file has one line per CSV file. You just need to specify tho
 mismatches, for the rest `utf-8` is used.
 
 
-# Codings
-Once the loading process finishes, you can get all the data field codings by connecting to the
+# Data-fields codings
+ukbREST allows you to load data-field codings. By default, when using the `--load-codings` parameter of the Docker image, ukbREST will load many data codings that are publicly available from the UK Biobank Data Showcase. However, you could have data-fields in your application whose coding was not loaded by default. To load the exact
+
+Once the loading process finishes, you can get all the data-field codings in your data by connecting to the
 PostgreSQL database and exporting a list of codings:
 
 ```sql
@@ -36,27 +38,26 @@ PostgreSQL database and exporting a list of codings:
 ```
 
 The file `/tmp/all_codings.txt` is just a list of coding numbers, one per line, that you can use
-to download all coding files using the `download_codings.sh` script:
+to download all coding files using the `download_codings.sh` script (which you can get from this repository):
 
 ```bash
 $ mkdir /tmp/codings && cd /tmp/codings
 $ [UKBREST_CODE]/utils/scripts/download_codings.sh /tmp/all_codings.txt
 ```
 
-When you downloaded all coding files (with names like `coding_100329.tsv` for coding code 100329), place them in a
-folder named `/mnt/ukbrest/phenotype/codings` and run this command:
+When you downloaded all coding files (with names like `coding_100329.tsv` for coding code 100329), place them in a folder, for example `/tmp/codings`, and run this command:
 
-```bash
-docker run --rm --net ukb \
-  -v /full/path/phenotype/:/var/lib/phenotype \
+<pre>
+$ docker run --rm --net ukb \
+  -v /tmp/codings:/var/lib/codings \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   hakyimlab/ukbrest --load-codings
-```
+</pre>
 
 You'll see an output like this one:
 
 ```
-2018-07-09 19:19:50,353 - ukbrest - INFO - Loading codings from /var/lib/phenotype/codings
+2018-07-09 19:19:50,353 - ukbrest - INFO - Loading codings from /var/lib/codings
 2018-07-09 19:19:51,121 - ukbrest - INFO - Processing coding file: coding_489.tsv
 2018-07-09 19:19:51,190 - ukbrest - INFO - Processing coding file: coding_238.tsv
 [...]
