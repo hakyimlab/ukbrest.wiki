@@ -119,6 +119,4 @@ move code I have into this repository)
 
 * Mention ukbconv commands to get csv and html files.
 * What happens when CSV files have overlapping data-fields.
-* Move content from [here](https://github.com/hakyimlab/ukbrest/wiki/Running-ukbREST-without-Docker),
-about authentication and SSL to this page.
 -->
