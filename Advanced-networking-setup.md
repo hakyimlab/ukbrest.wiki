@@ -2,3 +2,77 @@ For security reasons, the instructions so far were intended to make ukbREST run 
 If you want to work with several team members, and all of them have authorization to access the UK Biobank
 data, then you can setup ukbREST to work in a network. Below you will find some examples to do this. However,
 you should **check with a networking expert** to know exactly how to do it and avoid unauthorized data access.
+
+When ukbREST is setup to work in a network to receive queries by several users, you should enable *both* users authentication and SSL encryption. This is described below.
+
+## User authentication
+User authentication in ukbREST is provided using HTTP Basic Authentication. You should really use this with SSL encryption too, as described below.
+
+To activate it you have to use environmental variables using the Docker's `-e` parameter. First of all, you need a users file. Let's assume you have a file stored in `/tmp/users` with this content:
+```
+user1: password1
+user2: password2
+```
+
+Then you run ukbREST with this command:
+<pre>
+$ docker run --rm --net ukb -p <b>5000:5000</b> \
+  -e UKBREST_SQL_CHUNKSIZE="10000" \
+  -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+  <b>-v /tmp/users:/etc/ukbrest_users</b> \
+  <b>-e UKBREST_HTTP_USERS_FILE_PATH="/etc/ukbrest_users"</b> \
+  hakyimlab/ukbrest
+</pre>
+
+Note that with parameter `-p` we are not using `127.0.0.1` anymore, since now we want to make others be able
+to access our ukbREST instance. We have mounted our local users file inside Docker (`-v /tmp/users:...`) and
+specified this path using the environmental variable `UKBREST_HTTP_USERS_FILE_PATH`.
+
+Make sure this is working properly by trying to request data with a wrong user/password, and with a valid
+one.
+
+## Data encryption
+Generate certificate and private key (it will ask a few questions):
+<pre>
+$ <b>openssl</b> req -x509 -newkey rsa:4096 -nodes -out cert.pem -keyout key.pem -days 365
+Generating a 4096 bit RSA private key
+.......................................................................++
+.....................................................................................++
+writing new private key to 'key.pem'
+-----
+You are about to be asked to enter information that will be incorporated
+into your certificate request.
+What you are about to enter is what is called a Distinguished Name or a DN.
+There are quite a few fields but you can leave some blank
+For some fields there will be a default value,
+If you enter '.', the field will be left blank.
+-----
+Country Name (2 letter code) [AU]:<b>US</b>
+State or Province Name (full name) [Some-State]:<b>Illinois</b>
+Locality Name (eg, city) []:<b>Chicago</b>
+Organization Name (eg, company) [Internet Widgits Pty Ltd]:<b>The University of Chicago</b>
+Organizational Unit Name (eg, section) []:<b>ImLab - Section of Genetic Medicine</b>
+Common Name (e.g. server FQDN or YOUR name) []:<b>127.0.0.1</b>
+Email Address []:
+</pre>
+
+This certificate will be valid for 365 days; check out documentation of openssl for more options.
+
+Pay special attention to `Common Name`, where I used the IP address of the host with the ukbREST server; clients will use this address to connect.
+
+Then you can distribute the certificate file `cert.pem` to your team members.
+
+You run Gunicorn like this to activate SSL and authentication at the same time:
+```
+$ export UKBREST_DB_URI="postgresql://test:test@localhost:5432/ukb"
+$ export UKBREST_HTTP_USERS_FILE_PATH="/tmp/users"
+$ gunicorn \
+  --log-file=- \
+  -k eventlet \
+  --workers=4 \
+  --timeout 10000 \
+  -b 0.0.0.0:5000 \
+  --certfile cert.pem \
+  --keyfile key.pem \
+  ukbrest.wsgi:app
+```
