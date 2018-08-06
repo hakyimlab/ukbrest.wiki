@@ -70,28 +70,31 @@ for instance, ICD10 codes (through [data-coding 19](http://biobank.ctsu.ox.ac.uk
 # Loading other types of data
 You can load other types of samples data, like Sample-QC and relatedness (See
 [this page](http://biobank.ndph.ox.ac.uk/showcase/label.cgi?id=100314) for more
-information). To do that, create a folder
-`/mnt/ukbrest/phenotype/samples_data` and copy the Sample-QC file (`ukb_sqc_vZ.txt`)
-with a new the file name `samplesqc.txt` (note that this file does not have a samples ID column, so you must add this
-column using the `.fam` file from your application; read more about that
-[here](http://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=531)). And also copy the relatedness file (`ukbA_rel_sP.txt`)
-with name `relatedness.txt`. Although the names `samplesqc.txt` and `relatedness.txt` are not mandatory, you must
-specify the `.txt` extension to let ukbrest find the files and load them. Finally, run this command:
+information).
 
-```bash
-docker run --rm --net ukb \
-  -v /mnt/ukbrest/genotype/:/var/lib/genotype \
-  -v /mnt/ukbrest/phenotype/:/var/lib/phenotype \
+For example, to load Sample-QC and relatedness data, create a subfolder in your phenotype directory named
+`samples_data` and copy the Sample-QC file (`ukb_sqc_vZ.txt`)
+with a new file name `samplesqc.txt` (note that this file does not have a samples ID column, so you must add this column using the `.fam` file from your application; read more about that
+[here](http://biobank.ndph.ox.ac.uk/showcase/refer.cgi?id=531)). And also copy the relatedness file (`ukbA_rel_sP.txt`)
+with name `relatedness.txt`. Although the names `samplesqc.txt` and `relatedness.txt` are not mandatory, you must specify the `.txt` extension to let ukbrest find the files and load them. Finally, run this command:
+
+```
+$ docker run --rm --net ukb \
+  -v /full/path/to/phenotype/folder/:/var/lib/phenotype \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   hakyimlab/ukbrest --load-samples-data --identifier-columns relatedness.txt:ID1,ID2
+
+2018-08-06 22:43:00,179 - ukbrest - INFO - Loading samples data from file: samplesqc.txt
+2018-08-06 22:48:28,681 - ukbrest - INFO - Adding primary key
+2018-08-06 22:48:29,147 - ukbrest - INFO - Adding columns to 'fields' table
+2018-08-06 22:48:29,180 - ukbrest - INFO - Loading samples data from file: relatedness.txt
+2018-08-06 22:48:52,616 - ukbrest - INFO - Adding primary key
+2018-08-06 22:48:52,682 - ukbrest - INFO - Adding columns to 'fields' table
 ```
 
 A new table for each file will be created, that you can later use to make your queries.
-With this method you can load other kinds of data about samples. Just put the files in the `samples_data` folder with
-`.txt` extension and then run the command above. You can specify the ID columns with `--identifier-columns` (the format
-is `file1.txt:column1 file2.txt:column2`), skip some columns with `--skip-columns` (the format is
-`file1.txt:column1 file2.txt:column2,column3`), and specify file separators with `--separators`
-(`file1.txt:, file2.txt:;`).
+With this method you can load other kinds of data of samples. Just put the files in the `samples_data` folder with `.txt` extension and then run the command above. You can specify the ID columns with `--identifier-columns` (the format is `file1.txt:column1 file2.txt:column2`), skip some columns with `--skip-columns` (the format is
+`file1.txt:column1 file2.txt:column2,column3`), and specify file separators with `--separators` (`file1.txt:, file2.txt:;`).
 
 <!--
 # Load withdrawals
