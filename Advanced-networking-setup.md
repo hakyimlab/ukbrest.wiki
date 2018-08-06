@@ -101,7 +101,7 @@ $ curl -G \
   -HAccept:text/csv \
   -u user1:password1 \
   <b>--cacert cert.pem</b> \ 
-  <b>https://REMOTE_ADDRESS</b>:5000/ukbrest/api/v1.0/phenotype \
+  "<b>https://REMOTE_ADDRESS</b>:5000/ukbrest/api/v1.0/phenotype" \
   --data-urlencode "columns=c50_0_0 as height" \
   --data-urlencode "columns=c21002_1_0 as weight"
 </pre>
