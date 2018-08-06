@@ -86,6 +86,9 @@ $ docker run --rm --net ukb -p 5000:5000 \
   <b>-v /tmp/cert.pem:/etc/ukbrest_cert.pem</b> \
   <b>-e GUNICORN_CMD_ARGS="--log-file=- -k eventlet -w 4 --timeout 10000 -b 0.0.0.0:5000 --certfile /etc/ukbrest_cert.pem --keyfile /etc/ukbrest_key.pem"</b> \
   hakyimlab/ukbrest
+
+[2018-08-06 21:35:11 +0000] [1] [INFO] Starting gunicorn 19.7.1
+[2018-08-06 21:35:11 +0000] [1] [INFO] Listening at: <b>https</b>://0.0.0.0:5000 (1)
 </pre>
 
 now you need to use https instead of http; it should not work with http.
