@@ -1,3 +1,10 @@
+Table of Contents
+=================
+
+   * [Unicode decoding errors](#unicode-decoding-errors)
+   * [Codings](#codings)
+   * [Loading other types of data](#loading-other-types-of-data)
+
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
 
