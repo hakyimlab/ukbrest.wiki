@@ -29,7 +29,18 @@ to access our ukbREST instance. We have mounted our local users file inside Dock
 specified this path using the environmental variable `UKBREST_HTTP_USERS_FILE_PATH`.
 
 Make sure this is working properly by trying to request data with a wrong user/password, and with a valid
-one.
+one. For instance, if you try to make this query from the same machine or another one in the network, you should get an error:
+
+<pre>
+$ curl -s -G \
+  -HAccept:text/csv \
+  http://nsit-dhcp-128-135-76-116.uchicago.edu:5000/ukbrest/api/v1.0/phenotype \
+  --data-urlencode "columns=c50_0_0 as height" \
+  --data-urlencode "columns=c21002_1_0 as weight"
+<b>Unauthorized Access</b>
+</pre>
+
+It should work if you use the `-u USER:PASS` parameter with a valid user/pass.
 
 ## Data encryption
 Generate certificate and private key (it will ask a few questions):
