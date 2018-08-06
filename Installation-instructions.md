@@ -35,8 +35,9 @@ $ docker network create ukb
 
 Then download and run PostgreSQL with this command:
 ```
-$ docker run --rm --name pg --net ukb -e POSTGRES_USER=test \
-  -e POSTGRES_PASSWORD=test -e POSTGRES_DB=ukb -p 5432:5432 \
+$ docker run -d --name pg --net ukb -p 127.0.0.1:5432:5432 \
+  -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test \
+  -e POSTGRES_DB=ukb \
   postgres:9.6
 ```
 
