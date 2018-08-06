@@ -32,11 +32,13 @@ Make sure this is working properly by trying to request data with a wrong user/p
 one. For instance, if you try to make this query from the same machine or another one in the network, you should get an error:
 
 <pre>
-$ curl -s -G \
+$ curl -G \
   -HAccept:text/csv \
   http://nsit-dhcp-128-135-76-116.uchicago.edu:5000/ukbrest/api/v1.0/phenotype \
   --data-urlencode "columns=c50_0_0 as height" \
   --data-urlencode "columns=c21002_1_0 as weight"
+
+[...]
 <b>Unauthorized Access</b>
 </pre>
 
@@ -91,4 +93,15 @@ $ docker run --rm --net ukb -p 5000:5000 \
 [2018-08-06 21:35:11 +0000] [1] [INFO] Listening at: <b>https</b>://0.0.0.0:5000 (1)
 </pre>
 
-now you need to use https instead of http; it should not work with http.
+Now you need to distribute your certificate `cert.pem` among your clients. A query with `curl` would look
+like this one:
+
+<pre>
+$ curl -G \
+  -HAccept:text/csv \
+  -u user1:password1 \
+  <b>--cacert cert.pem</b> \ 
+  <b>https://REMOTE_ADDRESS</b>:5000/ukbrest/api/v1.0/phenotype \
+  --data-urlencode "columns=c50_0_0 as height" \
+  --data-urlencode "columns=c21002_1_0 as weight"
+</pre>
