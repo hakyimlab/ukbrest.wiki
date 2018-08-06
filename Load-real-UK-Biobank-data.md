@@ -1,8 +1,9 @@
 Table of Contents
 =================
 
+   * [Table of Contents](#table-of-contents)
    * [Unicode decoding errors](#unicode-decoding-errors)
-   * [Codings](#codings)
+   * [Data-fields codings](#data-fields-codings)
    * [Loading other types of data](#loading-other-types-of-data)
 
 # Unicode decoding errors
