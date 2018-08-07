@@ -5,6 +5,7 @@ Table of Contents
    * [Unicode decoding errors](#unicode-decoding-errors)
    * [Data-fields codings](#data-fields-codings)
    * [Loading other types of data](#loading-other-types-of-data)
+   * [Load withdrawals](#load-withdrawals)
 
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
