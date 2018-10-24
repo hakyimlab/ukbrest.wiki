@@ -30,7 +30,7 @@ Check the [main page](https://github.com/hakyimlab/ukbrest) or the collection of
 
 # Change the output format
 
-You can also change the output file format. For instance, if you use `plink`, BGENIE or Hail to run a GWAS, then you need a specific file format for each of them.
+You can also change the output file format. For instance, if you use plink, BGENIE or Hail to run a GWAS, then you need a specific file format for each of them.
 
 # TODO
 check code and document all possible options:
