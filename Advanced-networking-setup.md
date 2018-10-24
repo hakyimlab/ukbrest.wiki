@@ -73,7 +73,7 @@ Email Address []:
 
 This certificate will be valid for 365 days; check out the documentation of OpenSSL for more options. Pay special attention to `Common Name` field: clients will use this address to connect to the ukbREST server. Then you can distribute the certificate file `cert.pem` to your team members.
 
-To enable SSL encryption in ukbREST (in addition to HTTP Basic authentication explain above), you have to use a command like this:
+To enable SSL encryption in ukbREST (in addition to HTTP Basic authentication explained above), you have to use a command like this:
 
 <pre>
 $ docker run --rm --net ukb -p 5000:5000 \
