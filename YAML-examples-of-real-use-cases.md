@@ -1,3 +1,8 @@
+Table of Contents
+=================
+
+   * [YAML #1: asthma onset](#yaml-1-asthma-onset)
+
 This page is intended to show real cases (particularly research articles) which have used YAML files to specify their data.
 
 **If you are a ukbREST user**, and you have used a YAML file, **share it with us!**
