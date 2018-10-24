@@ -1,9 +1,9 @@
 Table of Contents
 =================
 
- * [User authentication](#user-authentication)
- * [Data encryption with SSL](#data-encryption-with-ssl)
- * [Querying with user authentication and SSL encryption](#querying-with-user-authentication-and-ssl-encryption)
+   * [Activate user authentication](#activate-user-authentication)
+   * [Activate data encryption with SSL](#activate-data-encryption-with-ssl)
+   * [Query with user authentication and SSL encryption](#query-with-user-authentication-and-ssl-encryption)
 
 For security reasons, the instructions so far were intended to make ukbREST run in a single machine.
 If you want to work with several team members, and all of them have authorization to access the UK Biobank
