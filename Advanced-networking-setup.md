@@ -45,7 +45,7 @@ It should work if you use the `-u USER:PASS` parameter with a valid user/pass.
 
 
 ## Data encryption with SSL
-To use SSL you need a certificate. Generate certificate and private key with this command
+To use SSL you need a certificate. Generate a certificate and private key with this command
 (it will ask a few questions):
 
 <pre>
