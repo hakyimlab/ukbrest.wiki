@@ -1,7 +1,6 @@
 For security reasons, the instructions so far were intended to make ukbREST run in a single machine.
 If you want to work with several team members, and all of them have authorization to access the UK Biobank
-data, then you can setup ukbREST to work in a network. Below you will find some examples to do this. However,
-you should **check with a networking expert** to know exactly how to do it and avoid unauthorized data access.
+data, then you can setup ukbREST to work in a network. Below you will find some examples to do this. However, here we just provide a general guide that is not comprehensive enough to cover all scenarios; you must **check with a networking expert** to know exactly how to do it and avoid unauthorized data access.
 
 When ukbREST is setup to work in a network to receive queries by several users, you should enable *both* user authentication and SSL encryption. This is described below.
 
