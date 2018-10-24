@@ -1,14 +1,35 @@
-**Page not completed yet**
-
 # Using columns from command line
+
+<pre>
+$ curl -G \
+  -H "Accept:text/csv" \
+  "http://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
+  --data-urlencode "<b>columns</b>=c50_0_0 as height" \
+  --data-urlencode "<b>columns</b>=c21002_1_0 as weight" \
+  > my_data.csv
+</pre>
 
 # Using ecolumns with regular expressions
 
-```
-curl -G -HAccept:text/csv "http://localhost:5000/ukbrest/api/v1.0/phenotype" --data-urlencode "columns=c21003_0_0 as age" --data-urlencode "ecolumns=c20002_0_\d+"
-```
+Using `ecolumns` allows you to match several data-fields in just one call, without the need to specify
+them one by one. Here we are choosing all genetic principal components (40 columns) with just one usage of `ecolumns`:
+
+<pre>
+$ curl -G \
+  -H "Accept:text/csv" \
+  "http://127.0.0.1:5100/ukbrest/api/v1.0/phenotype" \
+  --data-urlencode "columns=c21003_0_0 as age" \
+  --data-urlencode "<b>ecolumns=c22009_0_\d+</b>" \
+  > my_data.csv
+</pre>
 
 # Using a YAML file
+
+Check the main page or the collection of real use cases.
+
+# Change the output format
+
+You can also change the output file format. For instance, if you use `plink`, BGENIE or Hail to run a GWAS, then you need a specific file format for each of them.
 
 # TODO
 check code and document all possible options:
