@@ -22,6 +22,9 @@ Once you complete all these steps, you and other authorized users are ready to s
 # Docker installation
 You need Docker both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
 
+Regarding the **computer/server specifications** needed to run ukbREST, that largely depends on your needs/use cases. However, it's important to have enough disk space (in macOS go to Preferences/Disk and increase the
+value), a decent amount of memory (at least 4GB), preferably a multi-core CPU and, more importantly, to correctly configure PostgreSQL (see below). You should not use the default configuration of PostgreSQL.
+
 You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL), what, again, is not recommended if you are not an expert.
 
 
