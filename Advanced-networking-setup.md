@@ -90,6 +90,8 @@ $ docker run --rm --net ukb -p 5000:5000 \
 [2018-08-06 21:35:11 +0000] [1] [INFO] Listening at: <b>https</b>://0.0.0.0:5000 (1)
 </pre>
 
+## Querying with user authentication and SSL encryption
+
 Now you need to distribute your certificate `cert.pem` among your clients. A query with `curl` would look
 like this one (note that now you need to use `https`):
 
