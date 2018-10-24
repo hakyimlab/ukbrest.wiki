@@ -91,7 +91,7 @@ $ docker run --rm --net ukb -p 5000:5000 \
 </pre>
 
 Now you need to distribute your certificate `cert.pem` among your clients. A query with `curl` would look
-like this one:
+like this one (note that now you need to use `https`):
 
 <pre>
 $ curl -G \
