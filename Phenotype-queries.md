@@ -1,5 +1,7 @@
 # Using columns from command line
 
+You can select data-fields by using the `columns` option:
+
 <pre>
 $ curl -G \
   -H "Accept:text/csv" \
@@ -11,13 +13,12 @@ $ curl -G \
 
 # Using ecolumns with regular expressions
 
-Using `ecolumns` allows you to match several data-fields in just one call, without the need to specify
-them one by one. Here we are choosing all genetic principal components (40 columns) with just one usage of `ecolumns`:
+For greater flexibility, you can also use `ecolumns` which allows you to match several data-fields in just one call, without the need to specify them one by one. Here we are choosing all genetic principal components (40 columns) with just one usage of `ecolumns`:
 
 <pre>
 $ curl -G \
   -H "Accept:text/csv" \
-  "http://127.0.0.1:5100/ukbrest/api/v1.0/phenotype" \
+  "http://127.0.0.1:5000/ukbrest/api/v1.0/phenotype" \
   --data-urlencode "columns=c21003_0_0 as age" \
   --data-urlencode "<b>ecolumns=c22009_0_\d+</b>" \
   > my_data.csv
