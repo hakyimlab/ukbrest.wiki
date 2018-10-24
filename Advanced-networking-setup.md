@@ -15,7 +15,7 @@ user2: password2
 
 Then you run ukbREST with this command:
 <pre>
-$ docker run --rm --net ukb -p <b>5000:5000</b> \
+$ docker run --rm --net ukb <b>-p 5000:5000</b> \
   -e UKBREST_SQL_CHUNKSIZE="10000" \
   -e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
   <b>-v ~/users:/etc/ukbrest_users</b> \
@@ -23,9 +23,7 @@ $ docker run --rm --net ukb -p <b>5000:5000</b> \
   hakyimlab/ukbrest
 </pre>
 
-Note that with parameter `-p` we are not using `127.0.0.1` anymore, since now we want to make others be able
-to access our ukbREST instance. We have mounted our local users file inside Docker (`-v ~/users:...`) and
-specified this path using the environmental variable `UKBREST_HTTP_USERS_FILE_PATH`. ukbREST will automatically hash your passwords when the users file is read.
+Note that with parameter `-p` we are not using `127.0.0.1` anymore, since now we want to make others be able to access our ukbREST instance remotely. We have mounted our local users file inside Docker (`-v ~/users:...`) and specified this path using the environmental variable `UKBREST_HTTP_USERS_FILE_PATH`. ukbREST will automatically hash your passwords when the users file is read.
 
 Make sure this is working properly by trying to request data with a wrong user/password, and with a valid
 one. For instance, if you try to make this query from the same machine or another one in the network, you should get an error:
