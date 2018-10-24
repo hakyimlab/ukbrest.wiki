@@ -11,7 +11,7 @@ data, then you can setup ukbREST to work in a network. Below you will find some 
 
 When ukbREST is setup to work in a network to receive queries by several users, you should enable *both* user authentication and SSL encryption. This is described below.
 
-## User authentication
+## Activate user authentication
 User authentication in ukbREST is provided using HTTP Basic Authentication. You should really use this with SSL encryption too, as described below.
 
 To activate it you have to use environmental variables using the Docker's `-e` parameter. First of all, you need a users file. Let's assume you have a file stored in `~/users` with this content:
@@ -51,7 +51,7 @@ It should work if you use the `-u USER:PASS` parameter with a valid user/pass.
 **REMEMBER** that you also have to activate SSL encryption (explained below).
 
 
-## Data encryption with SSL
+## Activate data encryption with SSL
 To use SSL you need a certificate. Generate a certificate and private key with this command
 (it will ask a few questions):
 
@@ -97,7 +97,7 @@ $ docker run --rm --net ukb -p 5000:5000 \
 [2018-08-06 21:35:11 +0000] [1] [INFO] Listening at: <b>https</b>://0.0.0.0:5000 (1)
 </pre>
 
-## Querying with user authentication and SSL encryption
+## Query with user authentication and SSL encryption
 
 Now you need to distribute your certificate `cert.pem` among your clients. A query with `curl` would look
 like this one (note that now you need to use `https`):
