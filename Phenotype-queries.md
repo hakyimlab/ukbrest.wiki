@@ -55,9 +55,3 @@ $ curl -G \
   --data-urlencode "columns=c21002_1_0 as weight" \
   > my_data.csv
 </pre>
-
-# TODO
-check code and document all possible options:
-* text/plink2
-* text/bgenie
-* other parameters
