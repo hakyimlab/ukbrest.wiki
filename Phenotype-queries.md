@@ -26,7 +26,7 @@ $ curl -G \
 
 # Using a YAML file
 
-Check the main page or the collection of real use cases.
+Check the [main page](https://github.com/hakyimlab/ukbrest) or the collection of real use cases in the [wiki](https://github.com/hakyimlab/ukbrest/wiki).
 
 # Change the output format
 
