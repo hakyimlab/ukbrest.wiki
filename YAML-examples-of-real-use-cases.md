@@ -5,7 +5,7 @@ Table of Contents
 
 This page is intended to show real cases (particularly research articles) which have used YAML files to specify their data.
 
-**If you are a ukbREST user**, and you have used a YAML file, **share it with us!**
+**If you are a ukbREST user**, and you have used a YAML file, **share it with us!** You can send it to the mailing list or open an issue with your file.
 
 # YAML #1: asthma onset
 
