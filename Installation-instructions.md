@@ -19,11 +19,18 @@ The third step is running ukbREST, connecting it to PostgreSQL, and load your UK
 Once you complete all these steps, you and other authorized users are ready to start making phenotype and genotype queries.
 
 
-# Docker installation
-You need Docker both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
+# Computer/server specifications
+The computer/server specifications needed to run ukbREST largely depends on your needs/use cases. However, to carry out all pre-processing and setup steps (including the decrypting your UK Biobank application files) it's important to have enough disk space (at least 10TB if you are planning to serve the genotype and phenotype data), a decent amount of memory (at least 4GB, 8GB recommended), preferably a multi-core CPU (at least 4 cores) and, more importantly, to correctly configure PostgreSQL (see below). You should not use the default configuration of PostgreSQL.
 
-Regarding the **computer/server specifications** needed to run ukbREST, that largely depends on your needs/use cases. However, it's important to have enough disk space (in macOS go to Preferences/Disk and increase the
-value), a decent amount of memory (at least 4GB), preferably a multi-core CPU and, more importantly, to correctly configure PostgreSQL (see below). You should not use the default configuration of PostgreSQL.
+Regarding the operating systems, we have tested the Docker image of ukbREST in macOS and Linux (Ubuntu). In macOS you need to specify the amount of disk space reserved for Docker: go to Preferences/Disk and increase the
+value:
+
+<p align="center">
+<img src="/misc/docker_macos.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
+</p>
+
+# Docker installation
+You need Docker (the Community Edition is enough) both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
 
 You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL), what, again, is not recommended if you are not an expert.
 
