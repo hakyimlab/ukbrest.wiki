@@ -15,9 +15,9 @@ Since ukbREST works with PostgreSQL, the first step is to [get it installed](#po
 
 The second step to get ukbREST up and running is to decide if you want to use the [ukbREST Docker image](#using-the-ukbrest-docker-image) (recommended in most cases) or prefer to use a [native Python environment](#using-a-native-python-environment).
 
-The third step is running ukbREST, connecting it to PostgreSQL, and load your UK Biobank (UKB) data into it. You can see how to do all this in [a separate wiki page](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data).
+The third step is running ukbREST, connecting it to PostgreSQL, and load your UK Biobank (UKB) data into it.
 
-Once you complete all these steps, you and other authorized users are ready to start making phenotype and genotype queries.
+Once you complete all these steps, you and other authorized users (if you enabled it) are ready to start making phenotype and genotype queries.
 
 
 # Computer/server specifications
@@ -65,7 +65,7 @@ To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), 
 $ docker pull hakyimlab/ukbrest
 ```
 
-Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) to [play with sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries).
+Once you got the image, you already have everything within it. Follow the rest of [the guide](https://github.com/hakyimlab/ukbrest/wiki) for more instructions. You can test ukbREST using [sample data](https://github.com/hakyimlab/ukbrest/wiki/ukbREST-on-sample-data), or follow the tips necessary to [load the real UK Biobank data](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data) and then try more complex [phenotype](https://github.com/hakyimlab/ukbrest/wiki/Phenotype-queries) or [genotype queries](https://github.com/hakyimlab/ukbrest/wiki/Genotype-queries). You can also check the [list of available YAML query files](https://github.com/hakyimlab/ukbrest/wiki/YAML-examples-of-real-use-cases) from other users.
 
 
 ## Using a native Python environment
