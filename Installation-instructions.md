@@ -2,6 +2,7 @@ Table of Contents
 =================
 
    * [Table of Contents](#table-of-contents)
+   * [Computer/server specifications](#computerserver-specifications)
    * [Docker installation](#docker-installation)
    * [PostgreSQL database](#postgresql-database)
    * [ukbREST Installation](#ukbrest-installation)
