@@ -26,7 +26,7 @@ Regarding the operating systems, we have tested the Docker image of ukbREST in m
 value:
 
 <p align="center">
-<img src="/misc/docker_macos.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
+<img src="https://github.com/hakyimlab/ukbrest/blob/master/misc/docker_macos.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
 </p>
 
 # Docker installation
