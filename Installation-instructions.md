@@ -21,10 +21,9 @@ Once you complete all these steps, you and other authorized users are ready to s
 
 
 # Computer/server specifications
-The computer/server specifications needed to run ukbREST largely depends on your needs/use cases. However, to carry out all pre-processing and setup steps (including the decrypting your UK Biobank application files) it's important to have enough disk space (at least 10TB if you are planning to serve the genotype and phenotype data), a decent amount of memory (at least 4GB, 8GB recommended), preferably a multi-core CPU (at least 4 cores) and, more importantly, to correctly configure PostgreSQL (see below). You should not use the default configuration of PostgreSQL.
+The computer/server specifications needed to run ukbREST largely depends on your needs/use cases. However, to carry out all pre-processing and setup steps (including the decryption of your UK Biobank application files) it's important to have enough disk space (at least 10TB if you are planning to serve the genotype and phenotype data), a decent amount of memory (at least 4GB, 8GB recommended), preferably a multi-core CPU (at least 4 cores) and, more importantly, to correctly configure PostgreSQL (see below). You should not use the default configuration of PostgreSQL.
 
-Regarding the operating systems, we have tested the Docker image of ukbREST in macOS and Linux (Ubuntu). In macOS you need to specify the amount of disk space reserved for Docker: go to Preferences/Disk and increase the
-value:
+Regarding the operating systems, we have tested the Docker image of ukbREST in macOS and Linux (Ubuntu). We recommend a Linux-based operating system if you are using Docker. In macOS you need to specify the amount of disk space reserved for Docker: go to Preferences/Disk and increase the value (this is not necessary on Linux):
 
 <p align="center">
 <img src="https://github.com/hakyimlab/ukbrest/blob/master/misc/docker_macos.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
