@@ -30,7 +30,11 @@ Regarding the operating systems, we have tested the Docker image of ukbREST in m
 </p>
 
 # Docker installation
-You need Docker (the Community Edition is enough) both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system.
+You need Docker (the Community Edition is enough) both if you are going to use our ukbREST Docker image or use the PostgreSQL Docker image as well. Follow the [instruction in the Docker documentation](https://docs.docker.com/) to get it installed in your system. In macOS, after starting Docker, you will see an icon like this:
+
+<p align="center">
+<img src="https://github.com/hakyimlab/ukbrest/blob/master/misc/docker_icon.png" alt="Configuration of disk space in Docker for Mac" width="50%"/>
+</p>
 
 You don't need Docker if you are installing all natively (both ukbREST and PostgreSQL), what, again, is not recommended if you are not an expert.
 
