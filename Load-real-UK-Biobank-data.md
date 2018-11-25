@@ -2,6 +2,7 @@ Table of Contents
 =================
 
    * [Table of Contents](#table-of-contents)
+   * [Duplicated data-fields](#duplicated-data-fields)
    * [Unicode decoding errors](#unicode-decoding-errors)
    * [Data-fields codings](#data-fields-codings)
    * [Loading other types of data](#loading-other-types-of-data)
