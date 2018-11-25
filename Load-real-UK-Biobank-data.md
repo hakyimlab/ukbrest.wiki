@@ -7,6 +7,18 @@ Table of Contents
    * [Loading other types of data](#loading-other-types-of-data)
    * [Load withdrawals](#load-withdrawals)
 
+# Duplicated data-fields
+
+If you are loading several CSV files (from different datasets, for instance, data refreshes or new data requests), and they happen to have duplicated data-fields (for example, data-field 50 present in both dataset 1 and 2), ukbREST will load the one present in the latest dataset. To infer that, it will take the number present in your CSV files (the dataset ID). So if you have three files, `ukb00.csv`, `ukb01.csv` and `ukb50.csv`, they will be loaded in this order: `ukb50.csv`, `ukb01.csv` and `ukb00.csv`.
+
+If duplicated data-fields are found in the loading stage, you will see messages like these:
+```
+...
+2018-11-25 06:34:49,054 - ukbrest - WARNING - Column c25756_2_0 already loaded from /var/lib/phenotype/ukb24989.csv. Skipping.
+2018-11-25 06:34:49,055 - ukbrest - WARNING - Column c25757_2_0 already loaded from /var/lib/phenotype/ukb24989.csv. Skipping.
+...
+```
+
 # Unicode decoding errors
 When loading real UK Biobank data, you could find this error:
 
