@@ -43,7 +43,7 @@ mismatches, for the rest `utf-8` is used.
 
 
 # Data-fields codings
-ukbREST allows you to load data-field codings. By default, when using the `--load-codings` parameter of the Docker image, ukbREST will load many data codings that are publicly available from the UK Biobank Data Showcase. However, you could have data-fields in your application whose coding was not loaded by default. To load the exact
+ukbREST allows you to load data-field codings. By default, when using the `--load-codings` parameter of the Docker image, ukbREST will load several data codings that are publicly available from the UK Biobank Data Showcase. However, you could have data-fields in your application whose coding was not loaded by default. To load the exact list of codings for your application data, follow this procedure.
 
 Once the loading process finishes, you can get all the data-field codings in your data by connecting to the
 PostgreSQL database and exporting a list of codings:
