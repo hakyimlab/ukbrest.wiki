@@ -83,7 +83,7 @@ for instance, ICD10 codes (through [data-coding 19](http://biobank.ctsu.ox.ac.uk
 
 # Loading other types of data
 You can load other types of samples data, like Sample-QC and relatedness (See
-[this page](http://biobank.ndph.ox.ac.uk/showcase/label.cgi?id=100314) for more
+[this page](http://biobank.ndph.ox.ac.uk/showcase/label.cgi?id=100313) for more
 information).
 
 For example, to load Sample-QC and relatedness data, create a subfolder in your phenotype directory named
