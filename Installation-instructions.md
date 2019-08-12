@@ -101,6 +101,6 @@ Executing transaction: done
 
 As you can see from the above messages, before running any ukbREST script, you need to activate your newly created environment with `conda activate ukbrest`.
 
-You also need to install a PostgreSQL client program (`psql`) and the [bgenix indexer](https://bitbucket.org/gavinband/bgen) for BGEN files. For these instructions for a Linux Debian-based system, take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) in this repository. Keep in mind that the `bgenix` command must be visible in your `PATH`.
+You also need to install a PostgreSQL client program (`psql`), the [bgenix indexer](https://bitbucket.org/gavinband/bgen) for BGEN files and [qctool](https://bitbucket.org/gavinband/qctool) (which will be used if you run the unit tests). For these instructions for a Linux Debian-based system, take a look at the [Dockerfile](https://github.com/hakyimlab/ukbrest/blob/master/Dockerfile) in this repository. Keep in mind that the `bgenix` command must be visible in your `PATH`.
 
 You should [run the unit tests](https://github.com/hakyimlab/ukbrest/wiki/Running-unit-tests) to make sure everything is working in your system.
