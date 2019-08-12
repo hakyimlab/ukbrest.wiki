@@ -11,10 +11,10 @@ Refer to the [installation instructions](https://github.com/hakyimlab/ukbrest/wi
 Once in the root directory of ukbREST, first of all, run your Docker and then this command:
 
 ```
-$ bash utils/scripts/run_postgresql.sh
+$ sudo bash utils/scripts/run_postgresql.sh
 ```
 
-That command will pull the PostgreSQL docker image and run the server locally.
+That command will pull the PostgreSQL docker image and run the PostgreSQL server locally. You need to open a new terminal for then next steps.
 
 # Install bgenix (optional)
 You need to install [bgenix](https://bitbucket.org/gavinband/bgen) if you want to run the tests for genotype query. The `bgenix` command needs to be visible in the path.
