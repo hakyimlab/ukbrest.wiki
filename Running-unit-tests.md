@@ -16,8 +16,8 @@ $ sudo bash utils/scripts/run_postgresql.sh
 
 That command will pull the PostgreSQL docker image and run the PostgreSQL server locally. You need to open a new terminal for then next steps.
 
-# Install bgenix (optional)
-You need to install [bgenix](https://bitbucket.org/gavinband/bgen) if you want to run the tests for genotype query. The `bgenix` command needs to be visible in the path.
+# Optional dependencies
+You need to install [bgenix](https://bitbucket.org/gavinband/bgen) and [qctool](https://bitbucket.org/gavinband/qctool) if you want to run the tests for genotype query. The `bgenix` and `qctool` commands need to be visible in the path.
 
 # Run unit tests
 You need to have a Conda environment (assumed to be named `ukbrest` here).
