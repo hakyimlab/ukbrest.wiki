@@ -9,7 +9,8 @@ This page is intended to show real cases (particularly research articles) which 
 
 # YAML #1: asthma onset
 
-*Type:* research article  
-*Title:* Shared and distinct genetic risk factors for childhood onset and adult onset asthma  
-*Link to article:* https://doi.org/10.1101/427427  
-*Link to YAML file:* [asthma_query.yaml](https://drive.google.com/file/d/1NfrRo5pUBvAx9jgaZF-BwJKNejKF0M1e/view?usp=sharing)
+**Type:** research article  
+**Title:** Shared and distinct genetic risk factors for childhood onset and adult onset asthma  
+**Link to article:** https://doi.org/10.1101/427427  
+**Link to YAML file:** [asthma_query.yaml](https://drive.google.com/file/d/1NfrRo5pUBvAx9jgaZF-BwJKNejKF0M1e/view?usp=sharing)
+**Notes:** This query needs an custom SQL table that can be created using the file `utils/sql/post_relatedness.sql` (you have to use `psql` to run it).
