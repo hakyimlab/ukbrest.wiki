@@ -12,8 +12,8 @@ Table of Contents
       * [Using the ukbREST Docker image](#using-the-ukbrest-docker-image-1)
       * [Using other methods](#using-other-methods)
    * [Query examples](#query-examples)
-      * [From command line](#from-command-line)
-      * [From YAML query file](#from-yaml-query-file)
+      * [Phenotype data](#phenotype-data)
+      * [Genotype data](#genotype-data)
 
 These instructions are intended to walk you though the loading of sample data into the database and make some queries. Here we show how to do it using both approaches: either if you installed the ukbREST Docker image or if you are running the ukbREST code natively.
 
