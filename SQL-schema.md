@@ -1,8 +1,15 @@
 You can easily get an idea of the SQL schema by connecting to PostgreSQL using `psql` (you have to use the user/password specified when starting the Docker image of PostgreSQL):
 
 ```
-$ psql -h localhost -p 5432 -U ukbrest ukbdb
+$ psql -h localhost -p 5432 -U ukbrest ukb
 ukbdb=#
+```
+
+If you are running inside a Docker container and don't have `psql` installed locally, the above command won't work. But you can easily open a bash shell in the Docker container:
+
+```
+$ docker exec -it pg bash
+root@pg:/ $ psql -h localhost -p 5432 -U ukbrest ukb
 ```
 
 While logged in, you can print the list of tables/relations:
