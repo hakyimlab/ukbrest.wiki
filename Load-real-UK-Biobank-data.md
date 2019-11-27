@@ -30,16 +30,15 @@ When loading real UK Biobank data, you could find this error:
 2018-08-01 23:53:52,530 - ukbrest - ERROR - Unicode decoding error when reading CSV file. Activate debug to show more details.
 ```
 
-That means the CSV has a wrong unicode. To fix it, you need to specify the correct encoding
-for that file in a text file named `encodings.txt` in your phenotype folder
+That means the CSV has a different unicode (ukbREST uses `utf-8` by default). To fix it, you need to
+specify the correct encoding for that file in a text file named `encodings.txt` in your phenotype folder
 (where you have your CSV/HTML files). For the example message below (where the file being loaded is `example15_00.csv`), the content of your `encodings.txt` file should be:
 
 ```
 example15_00.csv latin1
 ```
 
-The `encodings.txt` file has one line per CSV file. You just need to specify those with encoding
-mismatches, for the rest `utf-8` is used.
+The `encodings.txt` file has one line per CSV file. If you run into this issue, you can try different encodings like `latin1` or `cp1252` (see [here](https://docs.python.org/3/library/codecs.html#standard-encodings) for a full list of encodings supported in Python) or use some tool to try to detect it (like `uchardet`). You just need to specify an encoding when you run into this issue, for the rest `utf-8` is used.
 
 
 # Data-fields codings
