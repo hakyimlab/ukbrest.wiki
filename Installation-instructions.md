@@ -59,7 +59,12 @@ You will see all the output in the terminal. You can stop the server with the us
 
 **IMPORTANT:** the above command runs PostgreSQL with default settings, which could make it work *really slow*.
 Take a look at the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) page to see how
-to change the database settings to [tune it for your hardware](https://pgtune.leopard.in.ua/#/).
+to change the database settings to [tune it for your hardware](https://pgtune.leopard.in.ua/#/). Remember that
+if you are using **Docker on macOS**, the resources available to the PostgreSQL container are not those of your computer but those available through Docker. In the example below, 4 CPUs and 10GB of RAM will be available to Docker containers:
+
+<p align="center">
+<img src="https://github.com/hakyimlab/ukbrest/blob/master/misc/docker_macos_resources.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
+</p>
 
 # ukbREST Installation
 ## Using the ukbREST Docker image
