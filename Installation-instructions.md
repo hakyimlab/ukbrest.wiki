@@ -40,7 +40,7 @@ You don't need Docker if you are installing all natively (both ukbREST and Postg
 
 
 # PostgreSQL database
-We have tested ukbREST on PostgreSQL 9.6. It should run with newer versions too. The easiest way is to use the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) already available from its developers, so in this case you need [Docker installed](#docker-installation).
+We have tested ukbREST on PostgreSQL 9.6 and 11 (which is now the recommended version). It should run with newer versions too. The easiest way is to use the [PostgreSQL Docker image](https://hub.docker.com/_/postgres/) already available from its developers, so in this case you need [Docker installed](#docker-installation).
 
 Once Docker is installed and running, you first need to create a network. Open a terminal and run this:
 ```
@@ -52,7 +52,7 @@ Then download and run PostgreSQL with this command:
 $ docker run -d --name pg --net ukb -p 127.0.0.1:5432:5432 \
   -e POSTGRES_USER=test -e POSTGRES_PASSWORD=test \
   -e POSTGRES_DB=ukb \
-  postgres:9.6
+  postgres:11
 ```
 
 You will see all the output in the terminal. You can stop the server with the usual `Ctrl-C`. You can run PostgreSQL in the background if you replace parameter `--rm` with `-d`. Refer to the Docker documentation for more information on how to manage your containers and images.
