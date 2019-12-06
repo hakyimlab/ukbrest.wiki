@@ -66,6 +66,34 @@ if you are using **Docker on macOS**, the resources available to the PostgreSQL 
 <img src="https://github.com/hakyimlab/ukbrest/blob/master/misc/docker_macos_resources.png" alt="Configuration of disk space in Docker for Mac" width="75%"/>
 </p>
 
+As a general guideline, this is the configuration we used with PostgreSQL 11:
+```
+# Config generated with https://pgtune.leopard.in.ua/
+# DB Version: 11
+# OS Type: mac
+# DB Type: dw
+# Total Memory (RAM): 10 GB
+# CPUs num: 4
+# Connections num: 100
+# Data Storage: ssd
+
+listen_addresses = '*'
+max_connections = 100
+shared_buffers = 2560MB
+effective_cache_size = 7680MB
+maintenance_work_mem = 1280MB
+checkpoint_completion_target = 0.9
+wal_buffers = 16MB
+default_statistics_target = 500
+random_page_cost = 1.1
+work_mem = 6553kB
+min_wal_size = 4GB
+max_wal_size = 8GB
+max_worker_processes = 4
+max_parallel_workers_per_gather = 2
+max_parallel_workers = 4
+```
+
 # ukbREST Installation
 ## Using the ukbREST Docker image
 To use our [ukbREST Docker image](https://hub.docker.com/r/hakyimlab/ukbrest/), you need to [install Docker](#docker-installation) first. Once that's done, open a new terminal and download our image:
