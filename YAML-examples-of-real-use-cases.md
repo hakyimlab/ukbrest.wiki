@@ -12,5 +12,5 @@ This page is intended to show real cases (particularly research articles) which 
 **Type:** research article  
 **Title:** Shared and distinct genetic risk factors for childhood onset and adult onset asthma  
 **Link to article:** https://doi.org/10.1101/427427  
-**Link to YAML file:** [asthma_query.yaml](https://drive.google.com/file/d/1ZZQryXxFLLvH4i0a0N-Q9HSJCjzzaQUQ/view?usp=sharing)
+**Link to YAML file:** [asthma_query.yaml](https://github.com/hakyimlab/ukbrest/blob/master/examples/asthma_query.yaml)
 **Notes:** This query needs an custom SQL table that can be created using the file `utils/sql/post_relatedness.sql` (you have to use `psql` to run it).
