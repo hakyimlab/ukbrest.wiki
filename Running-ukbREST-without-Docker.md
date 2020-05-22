@@ -16,7 +16,7 @@ If for some reason you don't want to use the ukbREST Docker image, then you can 
 Assuming you already followed the [installation instructions](https://github.com/hakyimlab/ukbrest/wiki/Installation-instructions), you can simply run:
 
 ```
-$ python ukbrest/app.py --db-uri postgresql://test:test@localhost:5432/ukb
+$ python -m ukbrest.app --db-uri postgresql://test:test@localhost:5432/ukb
 ```
 
 You can run the `app.py` script only with the `--help` parameter to see the options you can specify. Other options here are `--users-file` (the path of a YAML file with a list of users, thus this enables HTTP Basic Auth), and `--ssl-mode` (which enables SSL with Flask in adhoc mode). We'll show examples of these below with Gunicorn, and later using the ukbREST Docker image when [loading real UK Biobank data](https://github.com/hakyimlab/ukbrest/wiki/Load-real-UK-Biobank-data).

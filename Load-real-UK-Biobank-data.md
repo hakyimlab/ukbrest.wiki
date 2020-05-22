@@ -121,6 +121,21 @@ $ docker run --rm --net ukb \
   hakyimlab/ukbrest --load-withdrawals
 ```
 
+# Load Electronic Health Records
+ukbREST currently supports primary care records as well as certain hospital inpatient record datasets. Currently supported datasets are: 
+ - **gp_clinical** clinical records of primary care events
+ - **gp_registrations** health system registration dates
+ - **gp_scripts** prescriptions resulting from primary care visits
+ - **hesin** main UK Biobank hospital inpatient record table detailing hospital episode-level data
+ - **hesin_diag** ICD codes for diagnoses delivered when in inpatient care
+
+These records can be downloaded from the UK Biobank's data showcase as tab-separated text files. Suppose the primary care tables are located in `~/primary_care/` and the hospital inpatient records are in `~/hospital_inpatient/`. Then this command will load the files:
+```
+$ docker run --rm --net ukb \
+-e UKBREST_DB_URI="postgresql://test:test@pg:5432/ukb" \
+-v ~/hospital_inpatient:/var/lib/hospital_inpatient \
+-v ~/primary_care:/var/lib/primary_care
+```
 <!--
 # Load data dictionary
 TODO
