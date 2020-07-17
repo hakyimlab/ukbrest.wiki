@@ -1,3 +1,7 @@
+# NOTE: This feature is currently under development.
+
+The feature has been added to the `EHR_development` branch, which is not currently stable. 
+
 # Querying EHR with YAML file
 EHR queries work much like the yaml-enabled phenotype queries. To filter for certain individuals, a `samples_filters` block can be specified just as in a phenotype query. In the query section, a `table` must be specified, and then optional tags are `max_records`, `columns`, and `records_filters`. We will go through these tags individually, and then see an example putting them together.
  - `table` specifies the name of the database table to query. The tables are loaded into ukbREST with the same names given to them in the UK Biobank data showcase.
